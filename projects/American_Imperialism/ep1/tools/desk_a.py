@@ -195,7 +195,10 @@ def render_frames(S, idx, dest_names):
     os.makedirs(d)
     for f in os.listdir(S.dir):
         if f not in ('f', 'frames.ndjson', 'clip.mp4', 'silent.mp4', 'audio.wav'):
-            os.symlink(os.path.join(S.dir, f), os.path.join(d, f))
+            try:
+                os.symlink(os.path.join(S.dir, f), os.path.join(d, f))
+            except OSError:                                   # Windows without the symlink privilege: copy instead
+                shutil.copy(os.path.join(S.dir, f), os.path.join(d, f))
     lines = open(os.path.join(S.dir, 'frames.ndjson')).read().splitlines()
     open(os.path.join(d, 'frames.ndjson'), 'w').write('\n'.join(lines[min(i, len(lines) - 1)] for i in idx) + '\n')
     subprocess.run(['node', os.path.join(KIT, 'anim_render.mjs'), d], check=True, capture_output=True)
@@ -619,10 +622,38 @@ def left_tag(x, y, s_, size=16):
 
 FED_CLEAN = [False]                                                 # the handoff still: the picture only, no screen tags
 
+# the board map: our own vector world map of the empires around 1890 (render kit: ep1/tools/empire_map.py), the same
+# picture the pitch-room easel shows in pr_j08. It lies on the desk plain (no empire colours); each power's colours ink in
+# on its name from one layer per power (emp_ink_<key>.png, keyed from the map), and the piece ends on the finished map
+# filling the frame, flat and square-on (H8 for the pitch room).
+EMP_PLAIN = os.path.join(EP, 'build', 'board_empires_plain.png')
+EMP_INK = lambda k: os.path.join(EP, 'build', f'emp_ink_{k}.png')
+EMP_W, EMP_H = 1920, 1080
+
+
+def emp_px(lon, lat):
+    """lon/lat -> pixel on the board map (Miller, Pacific-centred: empire_map.py's projection)"""
+    LON0, MX0, MX1, MY0, LAT_N = -28.0, 60, 1860, 128, 79.0
+    mil = lambda la: 1.25 * math.log(math.tan(math.pi / 4 + 0.4 * math.radians(max(-89.0, min(89.0, la)))))
+    sc = (MX1 - MX0) / (2 * math.pi)
+    while lon < LON0:
+        lon += 360
+    return MX0 + math.radians(lon - LON0) * sc, MY0 + (mil(LAT_N) - mil(lat)) * sc
+
+
+# where each power's colours ink in from (lon, lat, radius in map px), in order
+EMP_BLOTS = {
+    'britain': [(-3, 54, 45), (-100, 60, 240), (80, 22, 130), (134, -26, 130), (25, -24, 90), (2, 9, 80), (37, 1, 60),
+                (172, -42, 50), (112, 3, 50), (146, -8, 30), (-59, 5, 30), (46, 11, 30)],
+    'france': [(2, 47, 45), (3, 33, 60), (-10, 13, 75), (13, -1, 50), (47, -19, 50), (106, 15, 50), (165, -21, 25),
+               (-53, 4, 25), (43, 12, 15), (-150, -17, 15)],
+    'germany': [(11, 51, 45), (11, 6, 50), (17, -22, 55), (35, -6, 55), (148, -5, 45), (167, 9, 40)],
+    'us': [(-98, 39, 180), (-152, 63, 110), (176, 52, 30)],
+}
+
 
 def federation():
     import explainers as EX
-    from vocab import strip
     import ch03_explainers as C3
     stem = 'ch04_the_pitch_meeting'
     W0 = Words(stem)
@@ -631,62 +662,46 @@ def federation():
     Wd = Words(stem, t0=a)
     S = dstage('federation', b - a, bg=False)
     T_BRIT, T_FR, T_DE = Wd.at('Britain'), Wd.at('France'), Wd.at('Germany')
-    T_GRAB, T_WORLD, T_AMER, T_LEFT = Wd.at('grabbing colonies'), Wd.end('all over the world'), Wd.at('a lot of Americans'), Wd.end('left out')
+    T_GRAB, T_WORLD, T_AMER = Wd.at('grabbing colonies'), Wd.end('all over the world'), Wd.at('a lot of Americans')
     # the coal map as the coal piece leaves it (its last frame), without its ship: this one carries on
     Sc, fc, *_ = EX.coal()
     coal_world = Sc.world[1]
     coal_ov = fc(Sc.dur - 1 / FPS)['h']['ov']
     coal_ov = re.sub(r'<g transform="[^"]*" opacity="[^"]*">' + re.escape(EX.steamship()) + '</g>', '', coal_ov)
     m = Pac(111.5, 72.5, 1697, 935, bbox=(112, -18, 250, 58))
-    # the scan lies under the coal map's left side, its own longitudes lined up with the coal map's left edge (lon 112)
-    k = FED_WW / FED_W
+    # the board map lies under the coal map's left side, its lon 112 lined up with the coal map's left edge
+    k = 2400.0 / EMP_W
     ex, ey = m.xy(112, 18)
-    px, py = fed_px(112, 18)
+    px, py = emp_px(112, 18)
     SX0, SY0 = ex - 12 - px * k, ey - py * k
-    small = os.path.join(B, 'fed_4800.jpg')
-    if not os.path.exists(small):
-        Image.open(FED_SRC).convert('RGB').resize((4800, round(4800 * FED_H / FED_W)), Image.LANCZOS).save(small, quality=90)
-    href = S.img(small)
     C3.wide_desk(S, x0=-4000, y0=-2500, w=9000, h=6000, cx=0, cy=600, r=2600)
-    S.world.append(f'<rect x="{SX0 + 14:.1f}" y="{SY0 + 22:.1f}" width="{FED_WW}" height="{FED_H * k:.1f}" fill="#000" opacity="0.5" filter="url(#soft)"/>'
-                   f'<image href="{href}" x="{SX0:.1f}" y="{SY0:.1f}" width="{FED_WW}" height="{FED_H * k:.1f}"/>')
-    # the colonies: flat fills printed on the scan, inked in from each colony's middle (masks of growing blots)
-    fr, de = colonies_1886()
-    U = C3.usa()
-    us_rings = [U['lower48']] + [[(x - 360 if x > 180 else x, y) for x, y in r] for r in U['alaska']]
-    S.defs.append('<filter id="blot" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>'
-                  '<mask id="mfr" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="12000" height="12000"><g id="mfrg"></g></mask>'
-                  '<mask id="mde" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="12000" height="12000"><g id="mdeg"></g></mask>')
-    FR_C, DE_C, US_C = '#5573d0', '#6e5f45', TE
-    S.world.append(f'<g mask="url(#mfr)" style="mix-blend-mode:multiply"><path d="{fed_path([r for v in fr.values() for r in v], SX0, SY0, k)}" fill="{FR_C}" stroke="#2c3f86" stroke-width="2.5" stroke-linejoin="round" opacity="0.95"/></g>'
-                   f'<g mask="url(#mde)" style="mix-blend-mode:multiply"><path d="{fed_path([r for v in de.values() for r in v], SX0, SY0, k)}" fill="{DE_C}" stroke="#3a3122" stroke-width="2.5" stroke-linejoin="round" opacity="0.95"/></g>'
-                   f'<g id="usg" opacity="0" style="mix-blend-mode:multiply"><path d="{fed_path(us_rings, SX0, SY0, k)}" fill="{US_C}" opacity="0.6"/></g>'
-                   '<g id="fedlab"></g>')
-
-    def blots(group, t0, step):
-        """(time, x, y, radius) per colony, in the order they ink in"""
-        out = []
-        for j, (name, rs) in enumerate(group.items()):
-            pts = [fed_px(lo, la) for r in rs for lo, la in r]
-            xs, ys = [SX0 + p[0] * k for p in pts], [SY0 + p[1] * k for p in pts]
-            cx_, cy_ = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-            out.append((t0 + j * step, cx_, cy_, 0.75 * math.hypot(max(xs) - min(xs), max(ys) - min(ys)) + 12))
-        return out
-    BL_FR, BL_DE = blots(fr, T_FR - 0.05, 0.1), blots(de, T_DE - 0.05, 0.11)
+    W_, H_ = EMP_W * k, EMP_H * k
+    S.world.append(f'<rect x="{SX0 + 14:.1f}" y="{SY0 + 22:.1f}" width="{W_:.1f}" height="{H_:.1f}" fill="#000" opacity="0.5" filter="url(#soft)"/>'
+                   f'<image href="{S.img(EMP_PLAIN)}" x="{SX0:.1f}" y="{SY0:.1f}" width="{W_:.1f}" height="{H_:.1f}"/>')
+    S.defs.append('<filter id="blot" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>')
+    T_INK = {'britain': T_BRIT - 0.05, 'france': T_FR - 0.05, 'germany': T_DE - 0.05, 'us': T_AMER + 0.05}
+    BL = {}
+    for key in ('britain', 'france', 'germany', 'us'):
+        S.defs.append(f'<mask id="m_{key}" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="12000" height="12000"><g id="mk_{key}"></g></mask>')
+        S.world.append(f'<g mask="url(#m_{key})"><image href="{S.img(EMP_INK(key))}" x="{SX0:.1f}" y="{SY0:.1f}" width="{W_:.1f}" height="{H_:.1f}"/></g>')
+        step = 0.07 if key != 'us' else 0.12
+        BL[key] = [(T_INK[key] + j * step, SX0 + emp_px(lo, la)[0] * k, SY0 + emp_px(lo, la)[1] * k, r * k)
+                   for j, (lo, la, r) in enumerate(EMP_BLOTS[key])]
     S.world.append(f'<g id="coalg">{coal_world}{coal_ov}</g><g id="ship"></g>')
     S.over.append('<g id="ov"></g>')
-    # the ship: Yokohama on the coal map, south-west off its edge (lon 112), on across the scan to Singapore
+    # the ship: Yokohama on the coal map, south-west off its edge (lon 112), on across the board map to Singapore
     pts_c = [m.xy(*PLACES['Yokohama']), m.xy(128, 24), m.xy(112, 18)]
-    pts_s = [(SX0 + x * k, SY0 + y * k) for x, y in (fed_px(*q) for q in ((112, 18), (111, 9), (104.6, 1.6)))]
+    pts_s = [(SX0 + x * k, SY0 + y * k) for x, y in (emp_px(*q) for q in ((112, 18), (111, 9), (104.6, 1.6)))]
     path = pts_c + pts_s[1:]
     seg = [math.dist(p, q) for p, q in zip(path, path[1:])]
     T_SH0, T_SH1, T_SHOFF = 0.1, T_FR - 0.3, T_WORLD + 0.1
     T_SL0, T_SL1 = 0.95, 1.75                                     # the coal map slides away, off the desk
-    cxf, cyf = SX0 + (FED_CROP[0] + FED_CROP[2]) / 2 * k, SY0 + (FED_CROP[1] + FED_CROP[3]) / 2 * k   # the final frame: centre, zoom
-    zf = 1920 / ((FED_CROP[2] - FED_CROP[0]) * k)
-    afx, afy = SX0 + fed_px(12, 8)[0] * k, SY0 + fed_px(12, 8)[1] * k            # Africa, for the push while they ink in
-    cam = Camera([(0, 960, 540, 1.0), (0.9, 520, 560, 0.92), (T_SL1, cxf + 40, cyf + 10, zf * 1.02), (T_FR + 0.2, (cxf + afx) / 2, (cyf + afy) / 2, zf * 1.12),
-                  (T_GRAB + 0.3, (cxf * 0.3 + afx * 0.7), (cyf * 0.3 + afy * 0.7), zf * 1.2), (T_AMER - 0.3, cxf, cyf, zf * 1.02),
+    cxf, cyf = SX0 + W_ / 2, SY0 + H_ / 2                         # the final frame: the whole map, square-on
+    zf = 1920 / W_
+    afx, afy = SX0 + emp_px(15, 5)[0] * k, SY0 + emp_px(15, 5)[1] * k            # Africa, for the push while they ink in
+    cam = Camera([(0, 960, 540, 1.0), (0.9, 520, 560, 0.92), (T_SL1, cxf + 40, cyf + 10, zf * 1.02),
+                  (T_FR + 0.2, (cxf + afx) / 2, (cyf + afy) / 2, zf * 1.12),
+                  (T_GRAB + 0.3, (cxf * 0.45 + afx * 0.55), (cyf * 0.45 + afy * 0.55), zf * 1.18), (T_AMER - 0.3, cxf, cyf, zf * 1.02),
                   (S.dur - 0.45, cxf, cyf, zf), (S.dur, cxf, cyf, zf)], wobble=0.0)
 
     def ship_at(t):
@@ -702,7 +717,6 @@ def federation():
 
     def frame(t):
         tq = step12(t)
-        # the camera: smooth, its handheld drift fading out so the last frames are dead still and square
         x, y, z, r = cam.at(t)
         w = 1.4 * (1 - clamp((t - (S.dur - 1.2)) / 0.75))
         x += w * (math.sin(t * 0.83 + 1.1) * 0.6 + math.sin(t * 1.71 + 2.3) * 0.3) / z
@@ -711,41 +725,18 @@ def federation():
         sl = ease_io(clamp((t - T_SL0) / (T_SL1 - T_SL0)))
         T['coalg'] = f'translate({1900 * sl:.1f},{-160 * sl:.1f}) rotate({4 * sl:.2f} 960 540)'
         h = {}
-        # the ship (on twos while it bobs), gone once the colonies are in
         (sx, sy), ang, moving = ship_at(t)
         sp = 1.0 if t < T_SHOFF else max(0.0, 1 - back_out((tq - T_SHOFF) / 0.25, 1.6))
         ang = (ang + 180) % 360 - 180
         h['ship'] = g(sx, sy - 6 + 2.5 * math.sin(tq * 5), sp * 0.95, EX.smoke(tq, moving) + EX.steamship(), rot=max(-14, min(14, ang * 0.5))) if sp > 0 else ''
-        # the inks
-        for gid, bl in (('mfrg', BL_FR), ('mdeg', BL_DE)):
-            h[gid] = ''.join(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{rr * ease_out(clamp((tq - t0) / 0.42), 2):.1f}" fill="#fff" filter="url(#blot)"/>'
-                             for t0, bx, by, rr in bl if tq >= t0)
-        o = {'usg': f'{0.0 if t < T_AMER else min(1.0, step12(t - T_AMER) / 0.25):.3f}'}
-        # the labels, printed on the scan (they stay in the handoff picture)
-        lab = ''
-        def at(lon, lat):
-            px_, py_ = fed_px(lon, lat)
-            return SX0 + px_ * k, SY0 + py_ * k
-        if t >= T_BRIT:
-            lx, ly = at(-42, 47)
-            lab += strip(lx, ly, 'BRITAIN', 38, prog=(tq - T_BRIT) / 0.27)
-        if t >= T_FR + 0.15:
-            lx, ly = at(-36, 31)
-            lab += strip(lx, ly, 'FRANCE', 38, prog=(tq - T_FR - 0.15) / 0.27)
-        if t >= T_DE + 0.15:
-            lx, ly = at(-30, -21)
-            lab += strip(lx, ly, 'GERMANY', 38, prog=(tq - T_DE - 0.15) / 0.27)
-        if t >= T_AMER + 0.1:
-            lx, ly = at(-108, 40)
-            lab += highlight(lx, ly, 'U.S.', 38, prog=(tq - T_AMER - 0.1) / 0.27, fill=TE)
-        h['fedlab'] = lab
-        ov = ''
-        if not FED_CLEAN[0] and t >= T_SL1 - 0.2:
-            op = clamp((t - T_SL1 + 0.2) / 0.3)
-            ov += (f'<g opacity="{op:.3f}">' + left_tag(112, 976, 'IMPERIAL FEDERATION: MAP OF THE WORLD, 1886 · THE GRAPHIC · BOSTON PUBLIC LIBRARY')
-                   + (left_tag(112, 1010, 'FRENCH AND GERMAN HOLDINGS DRAWN IN, APPROXIMATE') if t >= T_FR + 0.4 else '') + '</g>')
-        h['ov'] = ov
-        return {'t': T, 'h': h, 'o': o}
+        # the inks: each power's colours spread out from its blots on its name (all fully in for the last frames)
+        fin = t >= S.dur - 0.5
+        for key, bl in BL.items():
+            h['mk_' + key] = ''.join(
+                f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{(rr * 1.8 if fin else rr * 1.35 * ease_out(clamp((tq - t0) / 0.45), 2)):.1f}" fill="#fff" filter="url(#blot)"/>'
+                for t0, bx, by, rr in bl if tq >= t0 or fin)
+        h['ov'] = ''
+        return {'t': T, 'h': h}
     return S, frame, stem, a, b
 
 

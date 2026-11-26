@@ -14,7 +14,7 @@
 #                     to her signed inscription in Hawaii's Story, eases along her signature, and the light table's first
 #                     frame slides in over it (hands into petition)
 #   abdication  ch 8  "signed away her throne": the paper on her writing table (join 21) becomes the scan on the desk
-#   dole        ch 6  "is where the name on those fruit cups comes from": a pineapple (join 19) is cubed into the fruit cup
+#   dole        ch 6  "Yes, Dole. As in the fruit cups." (after James starts growing pineapples): a pineapple (join 19) is cubed into the fruit cup
 #                     from the Dole card, then James Dole's name card
 #   ledger_off  ch 9  "Pearl Harbor": the Ledger (declaration.ledger) slides off the top of frame onto the 3D map (join 23)
 # Handoff frames from other builders (renders/tests/transitions/*.png) are used when they exist; each piece falls back
@@ -171,7 +171,7 @@ def maine():
     S = dstage('maine', b - a)
     mp, jp = cached('maine.jpg', _maine), cached('journal.png', _journal)
     mh, jh = S.img(mp), S.img(jp)
-    MW, MH = 1160, 1160 * 1519 / 2000                      # the print, world px
+    MW, MH = 1060, 1060 * 1519 / 2000                      # the print, world px (inside the 5% margins at rest)
     MX, MY, MR = 960 - MW / 2, 540 - MH / 2 - 10, -1.6
     JW = 780
     JH = JW * 2754 / 2200
@@ -233,10 +233,10 @@ def apology():
     S.over.append('<g id="ov"></g>')
     t_93, t_hun, t_over = Wd.at('1993'), Wd.at('a hundred years'), Wd.at('overthrow')
     t_cong, t_apol, t_end = Wd.at('Congress'), Wd.at('apologized'), Wd.end('Native Hawaiians')
-    cam = Camera([(0.0, 960, 600, 0.9), (t_93 + 0.15, HEADER[0], HEADER[1] + 30, 1.55), (t_hun, HEADER[0] - 6, HEADER[1] + 50, 1.58),
+    cam = Camera([(0.0, PX + PW / 2, PY + PH / 2, 0.54), (t_93 + 0.95, HEADER[0], HEADER[1] + 30, 1.55), (t_hun, HEADER[0] - 6, HEADER[1] + 50, 1.58),
                   (t_over + 0.15, LINE1[0], LINE1[1], 1.72), (t_cong + 0.1, LINE1[0] + 20, LINE1[1] + 14, 1.76),
                   (t_apol + 0.25, LINE2[0], LINE2[1], 2.05), (S.dur, LINE2[0] + 4, LINE2[1] + 2, 2.16)], wobble=1.0)
-    S.sound('paper-handle-2', 0.0, 0.2)
+    S.sound('paper-handle-2', 0.0, 0.2)   # the camera opens on the whole page, inside the margins, then reads down
 
     def frame(t):
         tq = step12(t)
@@ -675,12 +675,13 @@ def abdication():
 # ================================================================ James Dole and the fruit-cup payoff (ch 6, join 19)
 # Opens on the pineapple from the fields (19_pineapple_end.png, the sets builder's: a pineapple centred, about 60% of
 # frame height), matched by a vector pineapple of the same size and place that dissolves across; three chops on twos
-# (the crown flies off, the body slices, the slices cube), the cubes drop into the plain fruit cup from the Dole card
-# and the lid snaps on as "fruit cups" is said; the cup slides to the spot it held on the Dole card (1260, 760) as
-# James Dole's name card pops in where Sanford's portrait sat. No period can label is shown: none before the 1930s.
-PINE = dict(cx=960, cy=540, h=648)                          # the pineapple in the handoff frame (crown tip to base)
-CUP_BIG = (960, 1010, 1.5)                                  # the cup while the pineapple is cubed: base x, y, scale
-CUP_CARD = (1260, 760, 1.0, 3.0)                            # where the Dole card had it (qcard.build_name)
+# (the crown flies off, the body slices, the slices cube), the cubes drop into the real Dole can (img/raw/dole_can_cutout.png,
+# the same cut-out the Sanford Dole card ends on) which bumps as "fruit cups" is said, then slides to the spot it holds
+# on that card (1290, 800, tilted 4 degrees) as James Dole's name card pops in where Sanford's portrait sat.
+PINE = dict(cx=960, cy=562, h=625)                          # the pineapple in the handoff frame (crown tip to base)
+CUP_BIG = (960, 1075, 1.0)                                  # the can while the pineapple is cubed: base x, y, scale
+CUP_CARD = (1290, 800, 1.0, 4.0)                            # where the Dole card has it (qcard.build_name's gag)
+CAN_W, CAN_H = 300, 300 * 720 / 542                         # the cut-out's size on the card
 CUBES = ((-98, -88, OR, -8), (-46, -80, '#ffc857', 6), (6, -92, OR, 12), (54, -84, '#ffc857', -5),
          (-80, -136, '#ffc857', 15), (-24, -130, OR, -10), (30, -138, '#ffc857', 4), (70, -128, OR, 18),
          (-60, -180, OR, 3), (0, -176, '#ffc857', -14), (48, -184, OR, 9))          # qcard.fruit_cup's cubes
@@ -716,7 +717,7 @@ def dole():
     import qcard
     stem = 'ch06_the_heist'
     W0 = Words(stem)
-    a = W0.at('is where the name') - 0.05                    # pineapple.py's T_END: the fields hand over here
+    a = W0.end('growing pineapples') + 0.15                  # pineapple.py's T_END: the fields hand over here, in the beat before "Yes, Dole."
     b = W0.at('the United States to officially') - 0.3       # the ANNEXATION card's lead-in
     Wd = Words(stem, t0=a)
     S = dstage('dole_payoff', b - a)
@@ -745,7 +746,7 @@ def dole():
     t_fall = t_c[2] + 0.1
     t_cups = Wd.at('fruit cups')
     t_lid = min(t_cups, t_fall + 0.55)
-    t_slide = Wd.at('cups comes from') + 0.15
+    t_slide = Wd.end('Yes, Dole') + 0.05                       # on "Dole.": the can goes to its card spot as James's card pops; it bumps again on "fruit cups"
     t_por = t_slide + 0.1
     S.sound('scrape', t_c[0] - 0.03, 0.4)
     S.sound('scrape', t_c[1] - 0.03, 0.35)
@@ -753,31 +754,31 @@ def dole():
     S.sound('block_tap_soft', t_fall + 0.38, 0.5)
     S.sound('tape_press', t_lid, 0.5)
     S.sound('card_slide_soft', t_slide, 0.4)
+    S.sound('tape_press', t_cups, 0.4)
     cbx, cby, cbs = CUP_BIG
     # each cube's start (inside the body) and end (its place in the cup, big)
     starts = [(PINE['cx'] + (i % 4 - 1.5) * BW * 0.24, BCY + (i // 4 - 1) * BH * 0.28) for i in range(len(CUBES))]
-    ends = [(cbx + (x + 23) * cbs, cby + (y + 20) * cbs) for x, y, c, r in CUBES]
-
-    def cup_empty():
-        return (shadow(150, 4) + f'<path d="M-104,0 L104,0 L134,-226 L-134,-226 Z" fill="{CREAM}" opacity="0.16"/>'
-                + f'<path d="M-104,0 L104,0 L134,-226 L-134,-226 Z" fill="none" stroke="{CREAM}" stroke-width="6" stroke-linejoin="round"/>')
+    ends = [(cbx + x * 0.9, cby - CAN_H * 0.62 + (y + 136) * 0.5) for x, y, c, r in CUBES]   # into the can, behind its label
+    can_href = S.img(os.path.join(EP, 'img', 'raw', 'dole_can_cutout.png'))
 
     def frame(t):
         tq = step12(t)
         o = ''
         k = sum(1 for c in t_c if tq >= c)                  # chops made
-        # the cup rises in under the fruit (smooth), then glides to its place from the Dole card
+        # the can rises in under the fruit (smooth), takes the cubes, bumps on "fruit cups", then glides to its card spot
+        can_g = ''
         cu = ease_out(clamp((t - t_c[1]) / 0.35))
         if cu > 0:
             sl = ease_io(clamp((t - t_slide) / 0.65))
             x = cbx + (CUP_CARD[0] - cbx) * sl
-            y = cby + 380 * (1 - cu) + (CUP_CARD[1] - cby) * sl
+            y = cby + 420 * (1 - cu) + (CUP_CARD[1] - cby) * sl
             s = cbs + (CUP_CARD[2] - cbs) * sl
             rot = CUP_CARD[3] * sl
-            body = qcard.fruit_cup() if t >= t_lid else cup_empty()
-            if t >= t_lid:                                    # the lid snaps on (a little pop)
+            if t >= t_lid:                                    # a little bump as the last cube lands
                 s *= 1 + 0.06 * (1 - clamp((tq - t_lid) / 0.17))
-            o += g(x, y, s, body, rot=rot)
+            if t >= t_cups:                                   # and again on "fruit cups"
+                s *= 1 + 0.07 * (1 - clamp((tq - t_cups) / 0.17))
+            can_g = g(x, y, s, shadow(150, 4) + f'<image href="{can_href}" x="{-CAN_W / 2:.0f}" y="{-CAN_H:.0f}" width="{CAN_W}" height="{CAN_H:.0f}"/>', rot=rot)
         if k == 0:                                           # the whole pineapple
             o += f'<use href="#pcrown" transform="translate({PINE["cx"]},{CBY:.1f})"/><use href="#pbody" transform="translate({PINE["cx"]},{BCY:.1f})"/>'
         else:
@@ -804,6 +805,7 @@ def dole():
                 if c <= tq < c + 1 / 6:
                     yy = [CBY - 4, BCY - BH * 0.17, BCY + BH * 0.17][j]
                     o += f'<path d="M{PINE["cx"] - BW * 0.9:.0f},{yy + 30:.0f} L{PINE["cx"] + BW * 0.9:.0f},{yy - 30:.0f}" stroke="{CREAM}" stroke-width="9" stroke-linecap="round"/>'
+        o += can_g
         # James Dole's name card, where Sanford's portrait sat on his card
         s = pop_s(t, t_por, 0.45)
         if s > 0:

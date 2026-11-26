@@ -1,0 +1,82 @@
+Source: Census of the Philippine Islands, Taken under the Direction of the Philippine Commission in the Year 1903 (Washington: U.S. Bureau of the Census, 1905), vol. 2 (Population), summary table. Internet Archive: https://archive.org/details/censusphilippin01ganngoog (OCR; '7,686,426' in the OCR is the printed 7,635,426). Excerpt.
+
+At the extreme left a space of 4 rows of 12 holes was used to record 
+the province, island, municipality, and enumeration district to which 
+fhe card related. This coml>inatiou of holes would, of coui*se, be the 
+f<iiue for all the cards of a given district, thus making it possible to 
+punch these items in a large numbm- of cards at the sjiuje tin»e; this 
+vm» done by means of the "'gang punch.-* 
+
+In addition, each card was provided wnth a double number^ one 
+inmiber iodicjiting the sheet of the particular enumeration district on 
+which the record of the corresponding person could lie found, and the 
+other indicating the particular line or person to whieh the card related. 
+By means of the gang-punched holes and these numliers any one of 
+approximately 7,<K)0,UUO cards corresponding to the population of the 
+
+
+d 
+
+
+14 
+
+
+POPULATION. 
+
+
+Philippines could be identified and the correctness of the punching 
+vended. 
+
+The punched cards were passed through the Hollerith automatic 
+electric tabuktiog muchines. In thi« machine a seriea of elect ro-niJi|^- 
+netically operated ci^unter» are armnged, according to tlve tables it is 
+desired to compile, in electric connection with a circuit -closing device, 
+the circuits through which are controlled by the holes in the puiicheil 
+record cjird. 
+
+By tabulating in this manner first one group of data and then 
+another, with intermediate sorting by means of mitomatic sorting 
+machines and arrangement of the cards, the various tables were 
+obtained, 
+
+SUMMARY OF BTATISTICS. 
+
+The following table presents in sununary form the principal statistics 
+concerning population: 
+
+
+Total pOpttUtlon ..,„ --. 7,686,426 
+
+ClTitiwrd 6.987.686 
+
+Wild ft47.740 
+
+Bex: 
+
+Civitlzed population 6,M7,686 
+
+Mftlw 3,496.662 
+
+FemaJea 3» 491.084 
+
+BlrtbpliLC« : 
+
+Philippine Islands 6,981,648 
+
+Malea 3,443,«ltt 
+
+Females a,4«7,7S2 
+
+China 41.03& 
+
+Mal« i - -JO.Slft 
+
+Females * fill 
+
+Japan mi 
+
+Malet 475 
+
+Femalea 446 
+
+East Indies 241 

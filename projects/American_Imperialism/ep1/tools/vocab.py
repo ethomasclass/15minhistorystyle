@@ -364,6 +364,23 @@ def icon_isolation(t, tq, C):
     return o
 
 
+def icon_social(t, tq, C):
+    """strong peoples meant to rule weaker ones: one tall teal slab rises; three small bone slabs are pressed down under it"""
+    t_str, t_rule, t_weak = C.at('strong peoples'), C.at('to rule'), C.at('weaker ones')
+    Y = 520
+    o = ''
+    rise = ease_out((tq - t_str) / 0.5) if t >= t_str else 0.0
+    o += g(960, Y - 150 * rise, pop(t, 0.05, 0.34), plat(0, 0, 230, 80, 60 + 40 * rise, '#8a8378', '#6f685d', '#7c756a'))   # neutral: teal is the U.S. in this series
+    press = ease_out((tq - t_rule) / 0.45) if t >= t_rule else 0.0
+    for j, x in enumerate((620, 1300, 960)):
+        yy = Y + 120 + (0 if x == 960 else -20)
+        o += g(x, yy + 18 * press, pop(t, 0.15 + j * 0.1, 0.32), plat(0, 0, 150, 60, max(6, 26 - 18 * press), BONE, BONE_D, '#bdb3a0'))
+    if t >= t_weak:                                               # the downward arrows: rule over
+        for x in (700, 1220):
+            o += g(x, Y + 20, pop(t, t_weak, 0.3), f'<path d="M0,-40 L0,24 M-16,8 L0,26 L16,8" stroke="{CREAM}" stroke-width="7" fill="none" stroke-linecap="round"/>')
+    return o
+
+
 # ================================================================ the cards
 CARDS = {
     'coup': dict(stem='ch06_the_heist', start='A small group taking', defn='a small group taking a government by force',
@@ -378,6 +395,10 @@ CARDS = {
     'annexation': dict(stem='ch06_the_heist', start='the United States to officially', defn='the United States to officially add Hawaiʻi to itself',
                        term='ANNEXATION', pron='/ an-ek-SAY-shun /', icon=icon_annex, hold=1.1,
                        colors={'hawaiʻi': CO, 'united': TE, 'states': TE}),
+    'social': dict(stem='ch04_the_pitch_meeting', start='the idea was that', def_at='strong peoples were meant',
+                   defn='strong peoples were meant to rule weaker ones', term='SOCIAL DARWINISM', term_at='Darwinism',
+                   pron='/ SOH-shul DAR-wuh-niz-um /', icon=icon_social, hold=0.6,
+                   claim=dict(eyebrow='WHAT ITS BELIEVERS CLAIMED', tag='a pseudoscience')),   # never shown as fact (Ellis)
     'isolationism': dict(stem='ch03_the_old_guard', start='Staying out of', defn="staying out of other countries' wars and alliances",
                          term='ISOLATIONISM', pron='/ eye-suh-LAY-shuh-niz-um /', icon=icon_isolation, hold=0.8),
 }
@@ -420,15 +441,27 @@ def build(key):
         tq = step12(t)
         o = c['icon'](t, tq, C)
         # the definition, word by word on its spoken time
-        for y, rng in zip(ys, lines):
-            spans = ''.join(f'<tspan fill="{cols.get(_norm(DEF[i]), CREAM)}" fill-opacity="{clamp((t - tw[i] + 0.03) / 0.2):.3f}">{escape(DEF[i])} </tspan>'
+        claim = c.get('claim')
+        if claim:                                                # framed as their claim, never as fact: a label over it
+            o += (f'<g opacity="{clamp((t - tw[0] + 0.25) / 0.25):.3f}">'
+                  + text(960, ys[0] - 80, claim['eyebrow'], 26, 'Plex', CO, 'middle', extra='letter-spacing="3"') + '</g>')
+        for li, (y, rng) in enumerate(zip(ys, lines)):
+            spans = ''.join(f'<tspan fill="{cols.get(_norm(DEF[i]), CREAM)}" fill-opacity="{clamp((t - tw[i] + 0.03) / 0.2):.3f}">{escape(DEF[i])}{"" if (claim and i == rng[-1]) else " "}</tspan>'
                             for i in rng)
+            if claim:                                            # ...and in quotation marks: their words
+                if li == 0:
+                    spans = f'<tspan fill="{CO}" fill-opacity="{clamp((t - tw[rng[0]] + 0.03) / 0.2):.3f}">“</tspan>' + spans
+                if li == len(lines) - 1:
+                    spans += f'<tspan fill="{CO}" fill-opacity="{clamp((t - tw[rng[-1]] - 0.1) / 0.2):.3f}">”</tspan>'
             o += f'<text x="960" y="{y}" font-family="\'Inter8\'" font-size="{dsize}" fill="{CREAM}" text-anchor="middle" xml:space="preserve">{spans}</text>'
         # the term on the orange strip, and how to say it
         if t >= t_term:
             o += strip(xs, 960, c['term'], s, prog=(tq - t_term) / 0.27)
             if t >= t_term + 0.3:
                 o += f'<g opacity="{clamp((t - t_term - 0.3) / 0.25):.3f}">' + text(xp, py, c['pron'], ps, 'Plex', TE) + '</g>'
+                if claim:                                        # under the pronunciation: what it actually was
+                    o += (f'<g opacity="{clamp((t - t_term - 0.2) / 0.2):.3f}">'
+                          + text(xp, py + ps * 1.45, claim['tag'], ps, 'Plex', CO) + '</g>')
         return {'h': {'ov': o}}
     return S, frame, c['stem'], a, b
 
@@ -473,4 +506,4 @@ if __name__ == '__main__':
         clips.append(encode_clip(S.name, stem, a, b, os.path.join(S.dir, 'clip.mp4')))
         print('clip', k, round(b - a, 2), 's', flush=True)
     os.makedirs(OUT, exist_ok=True)
-    print('reel', join(clips, os.path.join(OUT, 'vocab_cards.mp4')))
+    print('reel', join(clips, os.path.join(OUT, 'vocab_cards.mp4' if not args else f"vocab_{'_'.join(keys)}.mp4")))

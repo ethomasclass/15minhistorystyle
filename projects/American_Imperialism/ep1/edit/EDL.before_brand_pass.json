@@ -1,0 +1,165 @@
+{
+  "_about": "Ep 1 first assembly (Nov 24). Times are narration seconds in each chapter's words.json unless a phrase is given. 'anchor' = the narration time a clip's frame 0 was keyed to (from the render scripts). 'out' = clip time to stop at (then hold). 'gapped' = the clip was built with the chapter's inserted silence in it. Slates mark scenes with no render yet. Music is placeholder: see MUSIC.md.",
+  "roots": {
+    "kit": "C:/Imperialism-Video/renders",
+    "ep": "renders",
+    "music": "../../../music/cues",
+    "brand": "../../../brand/chunk-history/final"
+  },
+  "sequence": [
+    {"type": "chapter", "name": "ch01_the_locked_room", "dur": 20.2,
+     "shots": [
+       {"at": 0, "src": "ep:coldopen_blender.mp4", "anchor": 0},
+       {"at": 19.333, "src": "kit:co_decl_in.mp4", "anchor": 19.333}
+     ],
+     "music": [{"cue": "aw_white_cold", "from": "start", "to": "end", "vol": 0.17, "fade_in": 1.0, "fade_out": 1.5}]
+    },
+    {"type": "chapter", "name": "ch02_the_question", "post": 1.0,
+     "shots": [
+       {"at": 0, "src": "kit:co_decl_in.mp4", "anchor": -0.867},
+       {"at": 1.033, "src": "ep:tests/declaration_pieces.mp4", "anchor": 0, "out": 10.9},
+       {"at": 10.367, "src": "kit:co_decl_out.mp4", "anchor": 10.367},
+       {"at": 12.1, "src": "ep:coldopen_blender.mp4", "anchor": -20.2},
+       {"at": 14.66, "src": "ep:tests/transitions/03_palace_print.mp4", "anchor": 14.66},
+       {"at": 25.32, "src": "ep:tests/badges.mp4", "anchor": 25.32, "out": 6.033}
+     ],
+     "music": [{"cue": "aw_promise_theme", "from": "The men who locked", "to": "end", "vol": 0.15, "fade_in": 1.5, "fade_out": 1.0}]
+    },
+    {"type": "clip", "src": "brand:chunk-intro.mp4", "vol": 1.0},
+    {"type": "chapter", "name": "ch03_the_old_guard", "post": 0.4, "gaps": [[38.34, 1.04]],
+     "shots": [
+       {"at": 0, "src": "ep:tests/transitions/ch03_long_desk.mp4", "anchor": 0, "gapped": true}
+     ],
+     "music": [{"cue": "m_frontier", "from": "start", "to": "end:continent was full+0.1", "vol": 0.15, "fade_in": 1.0, "fade_out": 0.3}],
+     "silence": [["Then people found-0.1", "end:gold there+1.0"]]
+    },
+    {"type": "chapter", "name": "ch04_the_pitch_meeting", "post": 0.8,
+     "shots": [
+       {"at": 0, "src": "kit:pr_j04.mp4", "anchor": -0.01},
+       {"at": 17.99, "src": "kit:pr_pitch.mp4", "anchor": 17.99},
+       {"at": 25.69, "src": "ep:tests/board_push_imperialism.mp4", "anchor": 23.623},
+       {"at": 34.7, "src": "ep:tests/transitions/03_palace_print.mp4", "in": 7.0, "label": "REUSED FROM CH 2: no ch 4 question card yet"},
+       {"at": 45.387, "src": "kit:pr_j05.mp4", "anchor": 45.387},
+       {"at": 51.853, "src": "kit:docks.mp4", "anchor": 50.12},
+       {"at": 61.277, "src": "kit:pr_j06.mp4", "anchor": 61.277},
+       {"at": 66.5, "src": "ep:tests/quote_cards_3.mp4", "anchor": 64.769, "out": 8.467},
+       {"at": 76.6, "src": "ep:tests/explainers.mp4", "anchor": 76.6, "out": 12.967},
+       {"at": 88.56, "src": "ep:tests/quote_cards.mp4", "anchor": 79.843, "out": 20.567},
+       {"at": 99.72, "src": "ep:tests/transitions/07_federation.mp4", "anchor": 99.47},
+       {"at": 105.183, "src": "kit:pr_j08.mp4", "anchor": 105.183},
+       {"at": 107.7, "src": "kit:map_pacific.mp4", "anchor": 107.7},
+       {"at": 111.33, "src": "kit:map_oahu8.mp4", "anchor": 111.33},
+       {"at": 115.883, "src": "kit:pr_j09.mp4", "anchor": 114.05},
+       {"at": 118.45, "src": "kit:church.mp4", "anchor": 118.45},
+       {"at": 122.45, "src": "ep:tests/quote_cards_3.mp4", "anchor": 107.943, "out": 20.933},
+       {"at": 134.15, "src": "kit:pr_j10.mp4", "anchor": 134.15},
+       {"at": 135.717, "src": "kit:lecture.mp4", "anchor": 134.55, "out": 2.167},
+       {"at": 136.72, "src": "ep:tests/quote_cards.mp4", "anchor": 115.863, "out": 29.033},
+       {"at": 152.83, "src": "kit:lecture.mp4", "anchor": 150.663},
+       {"at": 155.257, "src": "kit:pr_same.mp4", "anchor": 155.257},
+       {"at": 158.62, "src": "ep:tests/quote_cards.mp4", "anchor": 129.257, "out": 43.3}
+     ],
+     "music": [
+       {"cue": "aw_robber_barons", "from": "The Businessman", "to": "The Admiral", "vol": 0.13, "fade_in": 0.4, "fade_out": 0.8},
+       {"cue": "w_sea_battle", "from": "The Admiral", "to": "It belonged to a queen", "vol": 0.10, "fade_in": 0.4, "fade_out": 0.6},
+       {"cue": "r_revival", "from": "The Preacher", "to": "The Scientist", "vol": 0.13, "fade_in": 0.4, "fade_out": 0.8},
+       {"cue": "g_cotton_engine", "from": "The Scientist", "to": "It wasn't", "vol": 0.13, "fade_in": 0.4, "fade_out": 0.1},
+       {"cue": "r_revival", "cue_in": 30.0, "from": "The Preacher and the Scientist", "to": "end", "vol": 0.11, "fade_in": 0.6, "fade_out": 1.0}
+     ]
+    },
+    {"type": "chapter", "name": "ch05_the_same_islands", "dur": 23.53,
+     "shots": [
+       {"at": 0, "src": "ep:tests/vector_style_test_ch05.mp4", "anchor": 0},
+       {"at": 18.84, "src": "kit:map_dive.mp4", "anchor": 18.84}
+     ],
+     "music": [{"cue": "w_dawn", "cue_in": 28.0, "from": "start", "to": "end", "vol": 0.15, "fade_in": 0.8, "fade_out": 1.5}]
+    },
+    {"type": "chapter", "name": "ch06_the_heist", "post": 1.2, "gaps": [[46.38, 1.5], [138.93, 1.5]],
+     "shots": [
+       {"at": 0, "src": "kit:map_dive.mp4", "anchor": -4.7},
+       {"at": "a tax at the border-2.0", "src": "kit:harbor_sack.mp4", "anchor": "a tax at the border-2.0"},
+       {"at": "a tax at the border", "src": "ep:tests/transitions/12_13_tariff_ends.mp4", "anchor": 0.27},
+       {"at": 15.54, "src": "kit:sugar.mp4", "anchor": 14.47},
+       {"at": 27.04, "src": "kit:map_pearl.mp4", "anchor": 25.39},
+       {"at": 31.42, "src": "ep:tests/transitions/15_kalakaua_head.mp4", "anchor": 31.23},
+       {"at": 37.6, "src": "ep:tests/transitions/constitution_1887.mp4", "anchor": 37.6},
+       {"at": 44.733, "src": "ep:tests/declaration_pieces.mp4", "anchor": 33.833, "out": 14.033, "gapped": true},
+       {"at": 46.54, "src": "ep:tests/explainers.mp4", "anchor": 18.623, "out": 60.4},
+       {"at": 79.99, "src": "ep:tests/quote_cards_2.mp4", "anchor": 59.957, "out": 28.833},
+       {"at": 90.53, "src": "kit:committee.mp4", "anchor": 90.53},
+       {"at": 97.4, "src": "ep:tests/vocab_cards.mp4", "anchor": 84.387, "out": 17.0},
+       {"at": 99.797, "src": "kit:committee_window.mov", "anchor": 99.797, "under": {"src": "kit:harbor_head.mp4", "anchor": 100.34}},
+       {"at": 101.997, "src": "kit:harbor_head.mp4", "anchor": 100.34},
+       {"at": 104.24, "src": "kit:harbor.mp4", "anchor": 101.67},
+       {"at": 108.637, "src": "kit:harbor_wipe.mp4", "anchor": 108.637, "label": "WIPE NOT COMPOSITED YET"},
+       {"at": 110.15, "src": "kit:landing.mp4", "anchor": 110.15},
+       {"at": 113.64, "src": "ep:tests/vocab_cards.mp4", "anchor": 96.34, "out": 23.167},
+       {"at": 118.76, "src": "ep:tests/quote_cards.mp4", "anchor": 75.11, "out": 55.867},
+       {"at": 129.46, "src": "ep:tests/quote_cards_2.mp4", "anchor": 100.278, "out": 36.5},
+       {"at": 135.751, "src": "kit:govbuilding.mp4", "anchor": 135.751},
+       {"at": 137.833, "src": "ep:tests/declaration_pieces.mp4", "anchor": 123.8, "out": 16.6, "gapped": true},
+       {"at": 138.93, "src": "ep:tests/vocab_cards.mp4", "anchor": 115.673, "out": 28.2},
+       {"at": 143.9, "slate": "The planters' version", "sub": "The planters told it differently ... Britain or Japan would. (No scene planned yet: a pitch-room or desk beat.)"},
+       {"at": "Grover Cleveland", "slate": "Grover Cleveland", "sub": "Cleveland's portrait and the Blount Report title, before his quote card"},
+       {"at": 157.27, "src": "ep:tests/quote_cards.mp4", "anchor": 101.403, "out": 70.3},
+       {"at": 173.34, "src": "ep:tests/transitions/ch06_holds.mp4", "anchor": 173.34},
+       {"at": 177.811, "src": "kit:govbuilding.mp4", "anchor": 171.378},
+       {"at": 184.18, "src": "kit:pineapple.mp4", "anchor": 184.18},
+       {"at": 188.81, "src": "ep:tests/transitions/19_dole_payoff.mp4", "anchor": 188.81},
+       {"at": 192.44, "src": "ep:tests/vocab_cards.mp4", "anchor": 164.24, "out": 34.667},
+       {"at": 198.71, "src": "kit:senate.mp4", "anchor": 198.71, "out": 6.5}
+     ],
+     "music": [
+       {"cue": "aw_iron_horse", "from": "start", "to": 44.733, "vol": 0.12, "fade_in": 1.0, "fade_out": 0.1},
+       {"cue": "g_grip", "from": 46.54, "to": "Committee of Safety", "vol": 0.13, "fade_in": 0.8, "fade_out": 0.1},
+       {"cue": "m_war_drums", "from": "This one had help", "to": "The Queen would not", "vol": 0.13, "fade_in": 0.6, "fade_out": 1.2},
+       {"cue": "rc_backroom", "from": "The new government's president", "to": 173.34, "vol": 0.13, "fade_in": 0.6, "fade_out": 0.1},
+       {"cue": "rc_backroom", "cue_in": 20.0, "from": "On July 4th", "to": "end", "vol": 0.12, "fade_in": 0.6, "fade_out": 1.2}
+     ],
+     "silence": [[137.8, "end:the American flag+1.5"]]
+    },
+    {"type": "chapter", "name": "ch07_he_has_we_have", "dur": 20.3,
+     "shots": [
+       {"at": 0, "src": "ep:tests/declaration_pieces.mp4", "anchor": -16.6, "out": 36.9}
+     ],
+     "music": [{"cue": "g_founding", "from": "start", "to": "end", "vol": 0.15, "fade_in": 0.3, "fade_out": 1.5}]
+    },
+    {"type": "chapter", "name": "ch08_under_protest", "post": 1.2,
+     "shots": [
+       {"at": 0, "src": "ep:ch08_under_protest_rough.mp4", "in": 0, "out": 6.6, "label": "OLD ROUGH CUT: ch 8 opening not rebuilt"},
+       {"at": 6.64, "src": "kit:co_later_light.mp4", "anchor": 6.64},
+       {"at": 10.41, "src": "ep:tests/transitions/21_abdication.mp4", "anchor": 10.41},
+       {"at": 13.1, "src": "ep:tests/quote_cards_2.mp4", "anchor": 7.223, "out": 13.667},
+       {"at": 20.96, "src": "ep:tests/quote_cards.mp4", "anchor": -49.69, "out": 75.733},
+       {"at": 24.34, "src": "ep:tests/transitions/ch08_she_wrote.mp4", "anchor": 24.3},
+       {"at": 28.7, "src": "ep:tests/transitions/20_petition_table.mp4", "anchor": 28.7},
+       {"at": 41.4, "src": "kit:senate_reveal.mp4", "anchor": 40.66},
+       {"at": 45.52, "src": "ep:tests/quote_cards.mp4", "anchor": -30.563, "out": 93.233},
+       {"at": 61.44, "src": "kit:co_flag_swap.mp4", "anchor": 61.44},
+       {"at": 66.1, "src": "ep:tests/explainers.mp4", "anchor": 5.48, "out": 68.2},
+       {"at": 73.7, "src": "ep:tests/explainers.mp4", "anchor": 5.5, "out": 74.267}
+     ],
+     "music": [{"cue": "rc_resolve", "from": "to this room", "to": "On July 7th-0.6", "vol": 0.12, "fade_in": 1.5, "fade_out": 2.0}]
+    },
+    {"type": "chapter", "name": "ch09_back_to_the_question", "dur": 85.4, "gaps": [[20.03, 2.0]],
+     "shots": [
+       {"at": 0, "src": "ep:tests/transitions/03_palace_print.mp4", "in": 7.0, "label": "REUSED FROM CH 2: question card"},
+       {"at": 6.14, "src": "ep:tests/badges.mp4", "anchor": -0.193, "out": 18.367},
+       {"at": 18.873, "src": "ep:tests/declaration_pieces.mp4", "anchor": -18.027, "out": 43.1, "gapped": true},
+       {"at": 22.57, "src": "ep:tests/declaration_pieces.mp4", "anchor": -20.53, "out": 60.7},
+       {"at": 40.2, "src": "ep:tests/transitions/23_ledger_off.mp4", "anchor": 40.2},
+       {"at": 46.0, "src": "kit:map_quiet.mp4", "anchor": 38.59},
+       {"at": 55.42, "src": "ep:tests/transitions/apology.mp4", "anchor": 55.12},
+       {"at": 61.68, "src": "ep:tests/transitions/question_level.mp4", "anchor": 61.68},
+       {"at": 68.4, "src": "kit:co_window_push.mp4", "anchor": 68.4},
+       {"at": 70.533, "src": "kit:co_window_room.mp4", "anchor": 70.533},
+       {"at": 77.42, "src": "ep:tests/transitions/maine_tease.mp4", "anchor": 77.42}
+     ],
+     "music": [
+       {"cue": "aw_promise_theme", "from": "start", "to": 18.873, "vol": 0.11, "fade_in": 1.0, "fade_out": 0.1},
+       {"cue": "aw_promise_theme", "cue_in": 40.0, "from": "This series keeps", "to": "Except the asking", "vol": 0.11, "fade_in": 1.0, "fade_out": 0.4},
+       {"cue": "a_newsroom", "from": "Hawaii only got annexed", "to": "end", "vol": 0.15, "fade_in": 0.6, "fade_out": 2.0}
+     ]
+    }
+  ]
+}

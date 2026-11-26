@@ -1,0 +1,61 @@
+ 
+ Voteview | Plot Vote: 55th Congress > Senate > 349 
+ Skip to main content 
+ search 
+ chamber 
+ Senate 
+ House of Representatives 
+ party 
+ committee 
+ geography 
+ data 
+ about 
+ UCLA Presents 
+ voteview.com beta 3 
+ Welcome! We have just updated Voteview's aging codebase. In the process, we have fixed some nagging issues, added a few new features, and
+ improved performance. If you notice anything that used to work that no longer does, please let us know.
+ 55th Congress >
+ Senate >
+ Vote 349 
+ Date: February 06, 1899 
+ Result: 
+ 57-27
+ Vote Subject Matter: 
+ Foreign and Defense Policy
+ / Foreign Policy Resolutions
+ Sponsor: DAVIS, Cushman Kellogg (R-MN) 
+ Description: TO PASS THE RESOLUTION TO RATIFY THE TREATY OF PEACE BETWEEN THE UNITED STATES AND SPAIN SIGNED AT THE CITY OF PARIS ON DECEMBER 10, 1898. 
+ Loading graphics...
+ Error! 
+ Member Vote Map
+ svg')[0].cloneNode(true);
+ the_defs = $('#holdHatching > svg > defs')[0].cloneNode(true);
+ the_svg.appendChild(the_defs);
+ saveSvgAsPng(the_svg, 'vote_map_S550349.png', {backgroundColor: 'white'});return false;"
+ aria-label="Save map as PNG"
+ data-toggle="tooltip" data-position="bottom" data-html="true" title="Save Map as PNG">
+ Pan map vertically 
+ Pan map horizontally 
+ Note: This map combines minor parties to increase visual clarity.
+ Click here to view all parties separately. 
+ Vote Ideological Breakdown
+ svg')[0],'dw_nominate_S550349.png', {backgroundColor: 'white'});return false;"
+ aria-label="Save plot as PNG"
+ data-toggle="tooltip" data-position="bottom" data-html="true" title="Save Plot as PNG">
+ This chart describes how members voted on the rollcall. Members are placed according to their NOMINATE ideological scores.
+ A cutting line divides the vote into those expected to vote "Yea" and those expected to vote "Nay". The shaded heatmap reflects
+ the expected probability of voting "Yea". You can select points or regions to subset the members listed above and below.
+ Votes
+ Votes 
+ (Sort by
+ Party ,
+ State ,
+ Vote ,
+ Ideology ,
+ Vote Probability )
+ Selected: 
+ of 
+ from 
+ including 
+ with NOMINATE scores within .
+ Remove Filter 

@@ -152,12 +152,13 @@ class Stage:
         self.sounds.append([name, round(t, 3), vol])
 
     def write(self, frame_fn):
-        faces = ''.join(f"@font-face{{font-family:'{k}';src:url('file://{os.path.join(ROOT, 'fonts', v)}')}}" for k, v in FONTS.items())
+        import pathlib                        # a proper file URI on Windows too (file:///C:/...), not file://C:\...
+        faces = ''.join(f"@font-face{{font-family:'{k}';src:url('{pathlib.Path(ROOT, 'fonts', v).as_uri()}')}}" for k, v in FONTS.items())
         bg = self.bg if not self.bg.startswith('radial') else '#16140f'
         html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{faces}html,body{{margin:0;background:{bg}}}svg{{display:block}}</style></head><body>'
                 f'<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs>{"".join(self.defs)}</defs>'
                 f'<g id="CAM">{"".join(self.world)}</g>{"".join(self.over)}</svg></body></html>')
-        open(os.path.join(self.dir, 'base.html'), 'w').write(html)
+        open(os.path.join(self.dir, 'base.html'), 'w', encoding='utf-8').write(html)
         with open(os.path.join(self.dir, 'frames.ndjson'), 'w') as fh:
             for f in range(int(round(self.dur * FPS))):
                 fh.write(json.dumps(frame_fn(f / FPS)) + '\n')

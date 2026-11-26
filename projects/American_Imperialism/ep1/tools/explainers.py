@@ -347,7 +347,7 @@ def tariff_1875(head=True, tail=True):
         b = a + T_FALL + 8 * FALL_K + FALL_D + 0.3
     S = stage('ex_tariff_1875', b - a)
     S.over.append('<g id="ov"></g>')
-    US = {'CUBA': 1650, 'BRAZIL': 1470, 'JAVA': 1290, 'HAWAIʻI': 1000}
+    US = {'CUBA': 1555, 'BRAZIL': 1400, 'JAVA': 1245, 'HAWAIʻI': 1000}   # the rightmost sack ends inside the 5% margin after ZOOM
     # who pays when: (coin time, arm up, arm down)
     PAY = [(T_TAX, T_BORDER, T_BORDER + 0.95), (T_TARIFF + 0.1, T_TARIFF + 0.45, T_TARIFF + 1.25), (T_1875 + 0.75, T_1875 + 1.05, T_1875 + 1.9)]
     cuba_walk = (Walk(STOP, [(T_BORDER + 0.15, T_BORDER + 1.05, US['CUBA'])]) if head else
@@ -480,9 +480,9 @@ def tariff_1890():
     T_HSUG, T_DIDNT, T_WASNT = Wd.at('Hawaiian sugar didn\'t'), Wd.at("didn't get the bonus"), Wd.at("wasn't part")
     T_SO, T_BECAME = Wd.at('So the planters'), Wd.at('became part of America')
     T_AMER, T_TOO = Wd.at('American sugar'), Wd.at('bonus too')
-    HX, G1, G2 = 1310, 1480, 1650
-    cuba = Walk(STOP, [(T_EVERY, T_EVERY + 1.0, 1140)])
-    java = Walk(Q2, [(T_EVERY + 0.1, T_EVERY + 1.15, 980)])
+    HX, G1, G2 = 1245, 1400, 1555                  # inside the 5% margin after ZOOM
+    cuba = Walk(STOP, [(T_EVERY, T_EVERY + 1.0, 1100)])           # one sack-width (~150) apart, so no sack overlaps Hawaiʻi's
+    java = Walk(Q2, [(T_EVERY + 0.1, T_EVERY + 1.15, 958)])
     # the chute's rides: (t0, t1, x)
     RIDES = [(T_BONUS + 0.55, T_BONUS + 0.85, G2), (T_HSUG, T_HSUG + 0.5, HX), (T_SO, T_SO + 0.5, G2), (T_TOO - 0.6, T_TOO - 0.1, HX)]
     DROPS = {G1: [T_BONUS + k * 0.15 for k in range(3)], G2: [T_BONUS + 0.9 + k * 0.15 for k in range(3)],
@@ -535,15 +535,16 @@ def tariff_1890():
             o += badge_num(962, 207, 2, pop(t, T_PAID + 0.1, 0.3))
         # the boundary of what counts as grown inside the United States
         if t >= T_INSIDE:
-            left = 1395 - (1395 - 1225) * ease_out(clamp((tq - T_BECAME - 0.2) / 0.45))
+            PADX = 92                                  # the sack's half-width (~70) plus room
+            left = (G1 - PADX) - (G1 - HX) * ease_out(clamp((tq - T_BECAME - 0.2) / 0.45))   # widens to take in Hawaiʻi's sack
             bl = T_WASNT <= tq < T_WASNT + 0.75 and int((tq - T_WASNT) * 6) % 2 == 1
             p = clamp((tq - T_INSIDE) / 0.4)
             if not bl:
-                w_, h_ = 1745 - left, 250
-                per = 2 * (w_ + h_)
-                o += (f'<rect x="{left:.1f}" y="{GROUND - 220}" width="{w_:.1f}" height="{h_}" rx="18" fill="none" stroke="{TE}" stroke-width="5" '
+                right, top, bot = G2 + PADX, GROUND - 192, GROUND + 26   # round the sacks and their coin stacks
+                w_, h_ = right - left, bot - top
+                o += (f'<rect x="{left:.1f}" y="{top}" width="{w_:.1f}" height="{h_}" rx="18" fill="none" stroke="{TE}" stroke-width="5" '
                       f'stroke-dasharray="16 12" opacity="{min(1, p * 2):.3f}"/>')
-                o += f'<g opacity="{p:.3f}">' + text((left + 1745) / 2, GROUND + 64, 'GROWN INSIDE THE U.S.', 20, 'Plex', TE, 'middle', extra='letter-spacing="2"') + '</g>'
+                o += f'<g opacity="{p:.3f}">' + text((left + right) / 2, GROUND + 64, 'GROWN INSIDE THE U.S.', 20, 'Plex', TE, 'middle', extra='letter-spacing="2"') + '</g>'
         # the flag: Hawaiian sugar would count as American
         fs = pop(t, T_AMER + 0.2, 0.3)
         if fs > 0:

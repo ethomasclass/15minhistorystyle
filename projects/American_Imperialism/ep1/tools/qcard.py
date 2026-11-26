@@ -87,10 +87,10 @@ CARDS = {
                   portrait=dict(path=ARC('ch01_liliuokalani_c1898_prince.jpg'), frac=(0.12, 0.07, 0.88, 0.80), cuts=[22, 48, 78]), name='LILIʻUOKALANI',
                   source='QUEEN OF HAWAIʻI FROM 1891', source_at="Kalākaua's sister",
                   credit='PORTRAIT: LILIʻUOKALANI, ABOUT 1898 · LIBRARY OF CONGRESS (TRACED)'),
-    'dole': dict(stem='ch06_the_heist', start="The new government's president", name_at='Sanford Dole', end='fruit cups', hold=1.3,
+    'dole': dict(stem='ch06_the_heist', start="The new government's president", name_at='Sanford Dole', end='Sanford Dole', hold=0.4,
                  portrait=dict(path=ARC('ch06_sanford_dole_1896book.jpg'), rotate=180, frac=(0.20, 0.16, 0.84, 0.74), cuts=[30, 55, 80]), name='SANFORD B. DOLE',
                  source='PRESIDENT OF THE NEW GOVERNMENT, 1893', source_at='a lawyer named',
-                 credit='PORTRAIT: S. B. DOLE · W. D. ALEXANDER, 1896 (TRACED)', gag=dict(slide='Yes', pop='fruit cups')),
+                 credit='PORTRAIT: S. B. DOLE · W. D. ALEXANDER, 1896 (TRACED)'),   # the fruit-cup joke moved to James (desk_b.dole)
     'mahan_intro': dict(stem='ch04_the_pitch_meeting', start='The Admiral', name_at='Alfred Thayer Mahan', end='got so powerful', hold=0.3,
                         portrait=dict(path=ARC('ch04_mahan_portrait_nh126.jpg'), frac=(0.15, 0.08, 0.88, 0.70)), name='ALFRED THAYER MAHAN',
                         source='U.S. NAVY CAPTAIN', source_at='a navy captain',
@@ -165,7 +165,7 @@ def layout(words):
             pos = []
             top = 470 - len(lines) * lh / 2 + size * 0.8
             for li, line in enumerate(lines):
-                x = QX + 60
+                x = 0.0
                 for i, w, ww in line:
                     pos.append((i, w, x, top + li * lh, ww))
                     x += ww + sp
@@ -204,7 +204,14 @@ def build(key):
     wt = [Wd.w[i0 + k]['s'] - a for k in range(len(words))]
     we = [Wd.w[i0 + k]['e'] - a for k in range(len(words))]
     size, pos, nlines, top = layout(words)
-    PX, PY = 200, max(110, 470 - PH / 2 - 60)
+    # centre the portrait and the quote as one block, inside the 5% safe frame even after the slow 3% push:
+    # block = portrait + gap + the widest line + the closing mark
+    qw = max(x + ww for (i, w, x, y, ww) in pos) + size * 0.62
+    block = pw + 130 + qw
+    PX = max(150.0, (1920 - block) / 2)
+    QL = PX + pw + 130                        # the quote's left edge
+    pos = [(i, w, x + QL, y, ww) for (i, w, x, y, ww) in pos]
+    PY = max(130, 470 - PH / 2 - 60)
     CX1, CY1 = PX + pw / 2, PY + PH / 2
     t_in = Wd.at(c['start'])
     t_q = wt[0]
@@ -248,7 +255,7 @@ def build(key):
         if t >= tm:
             uu = clamp((t - tm) / 0.4)
             ms = pop_s(t, tm, 0.4, 2.2 if not quiet else 1.2)
-            o += (f'<g transform="translate({QX - 10},{top - size * 0.95 - 60 * (1 - ease_out(uu)):.1f}) rotate({-24 * (1 - back_out(uu, 2.4)):.2f}) scale({ms:.3f})">'
+            o += (f'<g transform="translate({QL - 70},{top - size * 0.95 - 60 * (1 - ease_out(uu)):.1f}) rotate({-24 * (1 - back_out(uu, 2.4)):.2f}) scale({ms:.3f})">'
                   f'<text x="-40" y="{size * 1.3:.0f}" font-family="\'Abril\'" font-size="{size * 2.3:.0f}" fill="{mark}">“</text></g>')
         # the words, on the narrator's timing
         for (i, w, x, y, ww) in pos:
@@ -305,16 +312,16 @@ def build(key):
                     pp = clamp(done / len(part))
                     done -= len(part)
                     if pp > 0:
-                        o += note(QX + 60, yb + li * 62, part, 36, CREAM if bg else TE, prog=pp)
+                        o += note(QL, yb + li * 62, part, 36, CREAM if bg else TE, prog=pp)
         # the signature writes on after the quote
         if c.get('signature') and t >= we[-1] + 0.25:
             p = ease_io(clamp((t - we[-1] - 0.25) / 0.9))
             ys = top + (nlines - 1) * size * 1.2 + 70
-            o += (f'<clipPath id="sw"><rect x="{QX + 50}" y="{ys - 10:.0f}" width="{(SW + 20) * p:.0f}" height="{SH + 40}"/></clipPath>'
-                  f'<g clip-path="url(#sw)"><use href="#sig" transform="translate({QX + 60},{ys:.0f})"/></g>')
+            o += (f'<clipPath id="sw"><rect x="{QL - 10}" y="{ys - 10:.0f}" width="{(SW + 20) * p:.0f}" height="{SH + 40}"/></clipPath>'
+                  f'<g clip-path="url(#sw)"><use href="#sig" transform="translate({QL},{ys:.0f})"/></g>')
         z = 1 + 0.03 * clamp(t / (b - a))
         o = f'<g transform="translate(960,540) scale({z:.4f}) translate(-960,-540)">{o}</g>'
-        o += tag(100, 1014, c['credit'], 16, '#3a302c' if bg else '#8d857a')
+        o += tag(112, 996, c['credit'], 16, '#3a302c' if bg else '#8d857a')
         return {'h': {'ov': o}}
     return S, frame, c['stem'], a, b
 
@@ -346,15 +353,26 @@ def build_name(key):
     PH = min(PH, 600)
     S.defs.append(f'<clipPath id="pclip"><path d="{slab(PW, PH, 34)}"/></clipPath><g id="portrait">{psvg}</g>')
     S.over.append('<g id="ov"></g>')
-    PX, PY = 960 - PW / 2, 470 - PH / 2 - 70 + (50 if c.get('retitle') else 0)
+    if c.get('retitle'):
+        PH = min(PH, 540)
+        S.defs[-1] = f'<clipPath id="pclip"><path d="{slab(PW, PH, 34)}"/></clipPath><g id="portrait">{psvg}</g>'
+    PX = 960 - PW / 2
+    PY = max(230 if c.get('retitle') else 140, 470 - PH / 2 - 70)
+    PY = min(PY, 1000 - 60 - (PH + 132))
     CX1, CY1 = PX + PW / 2, PY + PH / 2
     t_in = Wd.at(c['name_at']) - 0.25 if c['name_at'] != c['start'] else Wd.at(c['start'])
     t_in = min(t_in, Wd.at(c['name_at']))
     gag = c.get('gag')
+    if gag:                                   # the gag prop: the real can, cut out of its photo (img/raw/dole_can_cutout.png)
+        can_href = S.img(RAW('dole_can_cutout.png'))
     side = c.get('side')
     coral = c.get('tone') == 'coral'
     if side:                                  # a period page (title page, document) that joins the portrait, as a real print
         ssvg, SHh = portrait_svg(key + '_side', dict(side, print=True), False)
+        if SHh > 600:                         # fit the page's height, scaling its width with it
+            k_ = 600 / SHh
+            side = dict(side, w=int(side.get('w', 380) * k_))
+            ssvg, SHh = portrait_svg(key + '_side', dict(side, print=True), False)
         S.defs.append(f'<g id="side">{ssvg}</g>')
     slide_at = Wd.at(gag['slide']) if gag else Wd.at(side['at']) if side else None
     rt = c.get('retitle')
@@ -410,21 +428,24 @@ def build_name(key):
                 o += highlight(PX - 10, PY + PH + 80, c['name'], nsize, prog=1.0)
         if side and t >= slide_at:
             sw_ = side.get('w', 380)
-            sx_, sy_ = 1290, CY1 - SHh / 2 - 20
+            sx_, sy_ = 1290, min(max(130, CY1 - SHh / 2 - 20), 1000 - 70 - SHh)
             ss = pop_s(t, slide_at + 0.15, 0.4)
             body = (f'<rect x="10" y="12" width="{sw_}" height="{SHh:.0f}" fill="#0d0c09"/><use href="#side"/>'
                     f'<rect width="{sw_}" height="{SHh:.0f}" fill="none" stroke="{CREAM}" stroke-width="3" opacity="0.5"/>')
             o += f'<g transform="translate({sx_ + sw_ / 2:.0f},{sy_ + SHh / 2:.0f}) rotate({3 - 5 * (1 - clamp((t - slide_at - 0.15) / 0.4)):.2f}) scale({ss:.4f}) translate({-sw_ / 2:.0f},{-SHh / 2:.0f})">{body}</g>'
             if t >= slide_at + 0.5:
-                o += f'<g opacity="{clamp((t - slide_at - 0.5) / 0.3):.3f}">' + tag(sx_, sy_ + SHh + 40, side['tag'], 17, TAG) + '</g>'
+                tx_ = min(sx_, 1790 - len(side['tag']) * 17 * 0.62)        # IBM Plex Mono advance ~0.6 em
+                o += f'<g opacity="{clamp((t - slide_at - 0.5) / 0.3):.3f}">' + tag(tx_, sy_ + SHh + 40, side['tag'], 17, TAG) + '</g>'
         if gag:
             tp = Wd.at(gag['pop'])
             if t >= tp:
-                o += g(1260, 760, pop(t, tp, 0.32), fruit_cup(), rot=3.0)
+                cw, ch_ = 300, 300 * 720 / 542
+                can = (shadow(150, 4) + f'<image href="{can_href}" x="{-cw / 2:.0f}" y="{-ch_:.0f}" width="{cw}" height="{ch_:.0f}"/>')
+                o += g(1290, 800, pop(t, tp, 0.32), can, rot=4.0)
         z = 1 + 0.03 * clamp((t - (HEAD_T1 if head else 0)) / (b - a))
         o = f'<g transform="translate(960,540) scale({z:.4f}) translate(-960,-540)">{o}</g>'
         if not head or t >= HEAD_T1:
-            o += tag(100, 1014, c['credit'], 16, '#8d857a')
+            o += tag(112, 996, c['credit'], 16, '#8d857a')
         return {'h': {'ov': o}}
     return S, frame, c['stem'], a, b
 

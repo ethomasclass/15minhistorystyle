@@ -1,0 +1,15 @@
+{
+  "name": "hawaii_samples",
+  "version": "1.0.0",
+  "description": "Five short test films (no narration yet) about the overthrow and annexation of Hawaiʻi. Each one tries a technique\r picked up from the open-source video-skill repos, in the channel's look: one camera that glides, marks on twos, hard\r cuts with no dissolves, every picture credited, titles in the orange tape box. Facts and picture sources: [FACTS.md](FACTS.md).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

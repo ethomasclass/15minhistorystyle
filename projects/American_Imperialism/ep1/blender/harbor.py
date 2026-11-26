@@ -903,7 +903,7 @@ CUT_MID = [((-33.7, -128.8), 0.0, False), ((-9.4, -99.2), 0.8, True), ((-38.6, -
 for i, ((mx, my), ph, mar) in enumerate(CUT_MID):
     dv = (LANDING - Vector((mx, my, 0))).normalized()
     hd = math.degrees(math.atan2(-dv.x, dv.y))
-    st = Vector((mx, my, 0)) - dv * BOAT_V * TQ[H2_MID]
+    st = Vector((mx, my, 0)) - dv * BOAT_V * (math.floor(H2_MID / FPS * 12) / 12)   # analytic: in sack mode H2_MID is past N
     bt = cutter(f'cut{i}', tuple(st), hd, ph, 'sailor', mar)
     if i == 0:                                                # the boat ensign at the lead cutter's stern
         cyl('bens_staff', (0, -4.5, 0.5), (0, -4.7, 2.1), 0.025, 0.02, SPAR, n=5, parent=bt)

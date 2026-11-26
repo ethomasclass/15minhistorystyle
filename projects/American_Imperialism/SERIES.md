@@ -9,16 +9,16 @@
 (It replaces the planning chat's "Can a republic born fighting an empire become one?" The episode answers below were written for
 that older question; Ep 1's is updated, and Ep 2-4's get recast when each episode is outlined.)
 
-**Series closer** (Ep 4 asks it and stops, Harkness-style):
-> You're the president. An island in crisis, American lives and money at stake. Do you go Roosevelt, Taft, or Wilson?
-> Then, with no narration: "deriving their just powers from the consent of the governed."
+**Series closer** (Ep 4 ends on it): the full Ledger, Wilson's Fourteen Points promising a fair hearing for colonial peoples,
+then, with no narration: "deriving their just powers from the consent of the governed." (The "Imperial Isle" scenario stays in
+the classroom, out of the video; Ellis may pin it as a comment.)
 
 | Ep | Working title | Years | The answer America gives itself | Outline |
 |---|---|---|---|---|
 | 1 | **The Pitch Meeting** · *How America Talked Itself Into an Empire* | 1867-1898 | "Both. Everything was done in the name of American ideals, except the asking." | [`EP1_PITCH_MEETING_OUTLINE.md`](EP1_PITCH_MEETING_OUTLINE.md) |
-| 2 | **Whose War Was It?** · *Cuba, the Maine, and the Splendid Little War* | 1895-1898 | "We're liberators, not an empire." | to write |
-| 3 | **The Road to China** · *The Philippines, the Open Door, and the War Nobody Named* | 1898-1902 | "Yes, and some Americans knew it." | to write |
-| 4 | **America's Backyard** · *Big Stick, Dollars, and Morals* | 1898-1917 | "Yes, just without the name." | to write |
+| 2 | **Whose War Was It?** · *Cuba, the Maine, and the Splendid Little War* | 1895-1898 | "We're liberators, not an empire." (to recast) | [`EP2_WHOSE_WAR_OUTLINE.md`](EP2_WHOSE_WAR_OUTLINE.md) (draft 1) |
+| 3 | **The Road to China** · *The Philippines, the Open Door, and the War Nobody Named* | 1898-1902 | "Yes, and some Americans knew it." (to recast) | [`EP3_ROAD_TO_CHINA_OUTLINE.md`](EP3_ROAD_TO_CHINA_OUTLINE.md) (draft 1) |
+| 4 | **America's Backyard** · *Big Stick, Dollars, and Morals* | 1898-1917 | "Yes, just without the name." (to recast) | [`EP4_BACKYARD_OUTLINE.md`](EP4_BACKYARD_OUTLINE.md) (draft 1) |
 
 The order follows cause. The arguments of Ep 1 need a war to act on (Ep 2). The war leaves the U.S. holding islands in two
 oceans, so the story splits: the Pacific and China (Ep 3), then the Caribbean and Latin America (Ep 4).
@@ -82,6 +82,12 @@ No plug in the middle of the video. Each chapter closes one loop and opens the n
   | 2 | "We will not annex Cuba." (Teller) | Won Spain's colonies in under three months | José Martí |
   | 3 | "An open door for all." | Fought Filipinos who had been its allies; shut the door on Chinese people | Emilio Aguinaldo, Wu Tingfang |
   | 4 | "Democracy and human rights." | Policed the hemisphere | To choose (see `HANDOFF.md` section 7) |
+
+- **The four badges** (Ep 1's four pitches: the Businessman, the Admiral, the Preacher, the "Scientist"). Ep 1 promises they're
+  "the same four arguments you'll hear in every episode," so each episode's answer chapter lights them again: Ep 2 (sugar money,
+  the canal route, the war sold as a rescue, "can't govern themselves"), Ep 3 (all four at once: China's market, the stepping
+  stones, Kipling's burden), Ep 4 (as policies: the canal, Dollar Diplomacy, Moral Diplomacy, "can't govern themselves").
+  See [`CONTINUITY.md`](CONTINUITY.md) for every thread the episodes share.
 
 - **One drawn map that fills in** (the channel's tilted 3D map, same base and camera clamp in all four): the Pacific and the
   Caribbean on one sheet. Ep 1 adds Alaska, Midway, Hawaiʻi and Pearl Harbor. Ep 2 adds Cuba, Puerto Rico, Guam and the
