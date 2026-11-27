@@ -7,3 +7,7 @@ sfx/raw/
 
 # Ep 1 (American Imperialism): the before_* copies of renders kept on disk while iterating (not versioned)
 projects/American_Imperialism/ep1/renders/**/*_before_*.mp4
+
+# Renders live on the USB SSD (D:minhistory_renders), not in git (Nov 27, 2026: GitHub LFS was at 90%)
+projects/**/renders/**/*.mp4
+projects/**/review/**/*.mp4
