@@ -1,0 +1,218 @@
+"""Ch 4, "Scientists today have shown that skull size doesn't measure intelligence, and that races can't be ranked at all.
+Any two people share about 99.9 percent of their DNA.": a modern lab screen (a HUD), flat, in the series' teal, mustard and
+cream on near-black. It boots (corner brackets, grid, header), then three readouts land on their words:
+  "skull size ..."      a wireframe skull with a measuring line; NO LINK TO INTELLIGENCE
+  "races can't be ..."  a ranking ladder that dims and is struck through; RANKING: NOT VALID
+  "Any two people ..."  a rotating double helix between two genome strips that scroll and match; 99.9% counts up
+Out: renders/tests/pitch2/lab_hud.mp4
+
+  python tools/lab_hud.py
+"""
+import json, math, os, re, subprocess
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+EP = os.path.join(HERE, '..')
+FONTS = os.path.join(EP, '..', '..', 'Hawaii_Samples', 'fonts')
+OUT = os.path.join(EP, 'renders', 'tests', 'pitch2', 'lab_hud.mp4')
+W, H, FPS = 1920, 1080, 30
+BG = (10, 16, 17)
+TEAL, TEAL_D, MUST, CREAM, CORAL, GREY = (79, 190, 176), (34, 78, 74), (223, 180, 58), (236, 230, 216), (217, 130, 106), (90, 108, 106)
+WORDS = json.load(open(os.path.join(EP, 'public', 'audio', 'ch04_the_pitch_meeting.words.json'), encoding='utf-8'))['words']
+nm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def t_of(phrase, end=False):
+    p = [nm(x) for x in phrase.split()]
+    toks = [nm(w['w']) for w in WORDS]
+    for k in range(len(toks) - len(p) + 1):
+        if toks[k:k + len(p)] == p:
+            return WORDS[k + len(p) - 1]['e'] if end else WORDS[k]['s']
+    raise KeyError(phrase)
+
+
+T0 = t_of('Scientists today have') - 0.05
+T_SKULL = t_of('skull size') - T0
+T_RANK = t_of('races can\'t be') - T0
+T_DNA = t_of('Any two people') - T0
+T_PCT = t_of('percent of their', end=True) - T0
+DUR = t_of('These pitches came') - 0.96 - T0 + 1.0
+font = lambda n, s: ImageFont.truetype(os.path.join(FONTS, n), s)
+MONO, INTER = 'IBMPlexMono-full.ttf', 'Inter-800-full.ttf'
+F_S, F_M, F_L, F_XL = font(MONO, 22), font(MONO, 30), font(INTER, 40), font(INTER, 150)
+ease = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1.0, max(0.0, u)))
+
+
+def col(c, a):
+    return tuple(c) + (int(255 * max(0.0, min(1.0, a))),)
+
+
+def base_layer():
+    im = Image.new('RGBA', (W, H), BG + (255,))
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 60):
+        d.line([(x, 0), (x, H)], fill=(18, 30, 31, 255), width=1)
+    for y in range(0, H, 60):
+        d.line([(0, y), (W, y)], fill=(18, 30, 31, 255), width=1)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    v = 1 - 0.45 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+    a = np.asarray(im).astype(np.float32)
+    a[..., :3] *= v[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+
+def brackets(d, box, u, c=TEAL, L=40, w=4):
+    x0, y0, x1, y1 = box
+    l = L * ease(u)
+    if l < 1:
+        return
+    for (x, y, sx, sy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        d.line([(x, y), (x + sx * l, y)], fill=col(c, u), width=w)
+        d.line([(x, y), (x, y + sy * l)], fill=col(c, u), width=w)
+
+
+def typed(d, xy, s, t, t0, f, c, cps=40):
+    n = int(max(0, (t - t0) * cps))
+    if n > 0:
+        d.text(xy, s[:n] + ('_' if n < len(s) and int(t * 6) % 2 == 0 else ''), font=f, fill=col(c, 1))
+
+
+def skull(d, cx, cy, s, a, t):
+    """a wireframe skull in profile, from a few strokes, with a calliper line measuring across it"""
+    pts = [(-1.0, 0.1), (-0.95, -0.45), (-0.6, -0.85), (0.0, -1.0), (0.55, -0.85), (0.9, -0.45), (1.0, 0.05), (0.85, 0.35),
+           (0.95, 0.55), (0.7, 0.62), (0.62, 0.9), (0.2, 0.95), (0.1, 0.65), (-0.35, 0.6), (-0.8, 0.45), (-1.0, 0.1)]
+    P = [(cx + x * s, cy + y * s) for x, y in pts]
+    d.line(P, fill=col(TEAL, a), width=3, joint='curve')
+    d.ellipse([cx + 0.25 * s, cy - 0.1 * s, cx + 0.6 * s, cy + 0.2 * s], outline=col(TEAL, a), width=3)
+    for k in range(5):                                               # contour lines across the cranium
+        yk = cy - 0.8 * s + k * 0.18 * s
+        half = s * math.sqrt(max(0.0, 1 - ((yk - cy + 0.1 * s) / (1.0 * s)) ** 2)) * 0.95
+        d.line([(cx - half, yk), (cx + half, yk)], fill=col(TEAL_D, a), width=1)
+    sw = (t * 1.6) % 2.4                                             # a scan line sweeping down
+    if sw < 2:
+        ys = cy - s + sw * s
+        d.line([(cx - 1.15 * s, ys), (cx + 1.15 * s, ys)], fill=col(MUST, a * 0.8), width=2)
+    d.line([(cx - s, cy + 1.25 * s), (cx + s, cy + 1.25 * s)], fill=col(CREAM, a), width=2)
+    for x in (cx - s, cx + s):
+        d.line([(x, cy + 1.15 * s), (x, cy + 1.35 * s)], fill=col(CREAM, a), width=2)
+
+
+def ladder(d, cx, cy, s, a, strike):
+    for x in (cx - 0.35 * s, cx + 0.35 * s):
+        d.line([(x, cy - s), (x, cy + s)], fill=col(GREY, a), width=4)
+    for k in range(5):
+        y = cy - s + (k + 0.5) * 2 * s / 5
+        d.line([(cx - 0.35 * s, y), (cx + 0.35 * s, y)], fill=col(GREY, a), width=4)
+        d.ellipse([cx - 0.14 * s, y - 0.26 * s, cx + 0.14 * s, y - 0.02 * s], outline=col(GREY, a), width=2)
+    if strike > 0:
+        e = ease(strike)
+        x0, y0, x1, y1 = cx - 0.7 * s, cy + 0.9 * s, cx + 0.7 * s, cy - 0.9 * s
+        d.line([(x0, y0), (x0 + (x1 - x0) * e, y0 + (y1 - y0) * e)], fill=col(CORAL, a), width=10)
+
+
+def helix(d, cx, top, bot, t, a, rx=90):
+    """a double helix seen from the side, turning: two strands and their rungs, the near half brighter"""
+    n = 46
+    ph = t * 1.6
+    pts_a, pts_b = [], []
+    for k in range(n + 1):
+        y = top + (bot - top) * k / n
+        ang = k * 0.42 + ph
+        pts_a.append((cx + rx * math.sin(ang), y, math.cos(ang)))
+        pts_b.append((cx + rx * math.sin(ang + math.pi), y, math.cos(ang + math.pi)))
+    for k in range(0, n + 1, 2):                                    # rungs
+        (xa, y, za), (xb, _, zb) = pts_a[k], pts_b[k]
+        c = MUST if k % 4 == 0 else TEAL
+        d.line([(xa, y), (xb, y)], fill=col(c, a * (0.45 + 0.25 * (za + zb + 2) / 4)), width=4)
+    for pts, c in ((pts_a, TEAL), (pts_b, MUST)):
+        for k in range(n):
+            (x0, y0, z0), (x1, y1, z1) = pts[k], pts[k + 1]
+            br = 0.35 + 0.65 * ((z0 + z1) / 2 + 1) / 2
+            d.line([(x0, y0), (x1, y1)], fill=col(c, a * br), width=int(5 + 4 * br))
+
+
+BASES = 'ACGT'
+
+
+def strip(d, x, y0, y1, t, seed, a, diff_rows):
+    """a genome strip: base letters in tiles scrolling up; the rare differing tile shows coral"""
+    rng = np.random.default_rng(seed)
+    seq = rng.integers(0, 4, 400)
+    step = 34
+    off = (t * 60) % step
+    first = int(t * 60 // step)
+    for i in range(int((y1 - y0) / step) + 2):
+        y = y0 + i * step - off
+        if y < y0 - 2 or y > y1 - step + 2:
+            continue
+        idx = (first + i) % 400
+        b = BASES[seq[idx]]
+        diff = idx in diff_rows
+        c = CORAL if diff else TEAL
+        d.rectangle([x, y, x + 46, y + step - 6], outline=col(c, a * 0.9), width=2)
+        d.text((x + 13, y + 1), b, font=F_S, fill=col(CREAM if not diff else CORAL, a))
+
+
+def main():
+    base = base_layer()
+    n = int(round(DUR * FPS))
+    diff = {37, 151, 288}                                           # the 0.1%
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                          '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', OUT],
+                         stdin=subprocess.PIPE)
+    for f in range(n):
+        t = f / FPS
+        im = base.copy()
+        d = ImageDraw.Draw(im)
+        boot = ease(t / 0.5)
+        brackets(d, (60, 50, W - 60, H - 50), boot, L=70, w=5)
+        typed(d, (110, 80), 'GENETICS LAB  //  TODAY', t, 0.1, F_M, MUST)
+        typed(d, (W - 520, 80), 'HUMAN VARIATION STUDY', t, 0.3, F_S, GREY)
+        # panel 1: skull size
+        a1 = ease((t - T_SKULL + 0.2) / 0.4) * (1 - 0.65 * ease((t - T_DNA + 0.3) / 0.5))
+        if a1 > 0.01:
+            brackets(d, (130, 220, 690, 760), a1, c=TEAL_D, L=30, w=3)
+            skull(d, 410, 450, 170, a1, t)
+            typed(d, (160, 690), 'SKULL VOLUME', t, T_SKULL, F_S, GREY)
+            typed(d, (160, 790), 'NO LINK TO INTELLIGENCE', t, T_SKULL + 0.6, F_M, CREAM)
+        # panel 2: the ranking
+        a2 = ease((t - T_RANK + 0.2) / 0.4) * (1 - 0.65 * ease((t - T_DNA + 0.3) / 0.5))
+        if a2 > 0.01:
+            brackets(d, (1230, 220, 1790, 760), a2, c=TEAL_D, L=30, w=3)
+            ladder(d, 1510, 470, 200, a2, (t - T_RANK - 0.5) / 0.5)
+            typed(d, (1260, 690), 'RANKING BY RACE', t, T_RANK, F_S, GREY)
+            typed(d, (1260, 790), 'NOT VALID', t, T_RANK + 0.7, F_M, CORAL)
+        # panel 3: the helix between two genomes, and the match
+        a3 = ease((t - T_DNA + 0.3) / 0.5)
+        if a3 > 0.01:
+            helix(d, 960, 190, 880, t, a3)
+            strip(d, 760, 190, 880, t, 1, a3, diff)
+            strip(d, 1114, 190, 880, t, 1, a3, diff)
+            typed(d, (720, 150), 'PERSON A', t, T_DNA, F_S, GREY)
+            typed(d, (1090, 150), 'PERSON B', t, T_DNA, F_S, GREY)
+            uu = ease((t - T_DNA) / max(0.4, T_PCT - T_DNA))
+            val = 99.9 * (1 - (1 - uu) ** 3)
+            s = f'{val:.1f}%'
+            tw = d.textlength(s, font=F_XL)
+            d.rectangle([960 - tw / 2 - 40, 895, 960 + tw / 2 + 40, 1035], fill=(10, 16, 17, int(230 * a3)))
+            d.text((960 - tw / 2, 890), s, font=F_XL, fill=col(CREAM, a3))
+            if uu >= 1:
+                la = ease((t - T_PCT) / 0.3)
+                d.text((960 - d.textlength('MATCH', font=F_L) / 2, 1032 - 46 - 4), '', font=F_L, fill=col(TEAL, la))
+                lab = 'OF DNA SHARED'
+                d.text((1330, 960), lab, font=F_M, fill=col(TEAL, la))
+                d.text((1330, 1000), 'BY ANY TWO PEOPLE', font=F_M, fill=col(TEAL, la))
+        # a faint scanline over the whole screen
+        sy = int((t * 220) % (H + 200)) - 100
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(ov).rectangle([0, sy, W, sy + 3], fill=(79, 190, 176, 22))
+        im.alpha_composite(ov)
+        p.stdin.write(np.asarray(im.convert('RGB')).tobytes())
+    p.stdin.close()
+    p.wait()
+    print(OUT, n, 'frames', round(DUR, 2), 's')
+
+
+if __name__ == '__main__':
+    main()

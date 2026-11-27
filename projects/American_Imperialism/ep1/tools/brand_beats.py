@@ -29,7 +29,7 @@ KIT = 'C:/Imperialism-Video/renders'
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 W, H, FPS = 1920, 1080, 30
 
-TITLE, SUBTITLE, DATES = 'THE PITCH MEETING', 'How America Talked Itself Into an Empire', '1867 – 1898'
+TITLE, SUBTITLE, DATES = 'AMERICA CHANGES COURSE', 'How America Talked Itself Into an Empire', '1867 – 1898'
 TEAL, CORAL, ORANGE, INK = '#2FE0C4', '#FF6F61', '#FF9F1C', '#111111'
 
 
@@ -180,7 +180,13 @@ def make_title():
 # ---------------------------------------------------------------- end screen (EndScreen.tsx layout)
 SLOTS = {'videoA': (1120, 175, 604, 340), 'videoB': (1120, 610, 604, 340), 'subscribe': (380, 760, 150)}
 END_FRAMES = 20 * FPS
-T_MORE, T_SUB = 40, 70                     # the "more stories" note and the subscribe circle (no end narration yet)
+# the voiced line (tools/vo_subscribe.py -> public/audio/end_thanks.wav): "Thanks for watching. If you want more stories
+# like this one, subscribe, and I'll see you next time." It starts END_VO_AT seconds in; the notes land on its words.
+END_VO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'audio', 'end_thanks.wav')
+END_VO_AT = 1.0
+T_MORE, T_SUB = round((END_VO_AT + 1.54) * FPS), round((END_VO_AT + 3.0) * FPS)   # "more" and "subscribe"
+# the music is ch09's track carried on with no gap: ch09 plays ai_reckoning from 20.0 s for its 86.27 s
+END_CUE, END_CUE_IN, END_CUE_VOL = 'ai_reckoning', 20.0 + 86.27, 0.166
 
 
 def ship_svg():
@@ -250,15 +256,16 @@ def make_end():
     frames = {f: end_frame(f) for f in range(0, T_SUB + 20)}
     frames.pop(0)
     frames[0] = end_frame(0)
-    cue = os.path.join(MUSIC, 'a_newsroom.mp3')
+    cue = os.path.join(MUSIC, END_CUE + '.mp3')
     total = END_FRAMES
-    af = (f'[1:a]atrim=start=30,asetpts=PTS-STARTPTS,volume=0.15,afade=t=in:d=1.0,afade=t=out:st={total / FPS - 3:.2f}:d=3,'
+    af = (f'[1:a]atrim=start={END_CUE_IN:.3f},asetpts=PTS-STARTPTS,volume={END_CUE_VOL},afade=t=out:st={total / FPS - 3:.2f}:d=3,'
           f'aresample=48000[m];'
           f'[2:a]volume=0.28,adelay=133|133,aresample=48000[s1];'
           f'[3:a]atrim=0:{36 / FPS:.4f},volume=0.3,adelay=333|333,aresample=48000[s2];'
-          f'[m][s1][s2]amix=inputs=3:normalize=0:duration=first,apad,atrim=0:{total / FPS:.4f}[a]')
+          f'[4:a]aresample=48000,adelay={int(END_VO_AT * 1000)}:all=1[vo];'
+          f'[m][s1][s2][vo]amix=inputs=4:normalize=0:duration=first,apad,atrim=0:{total / FPS:.4f}[a]')
     frames_to_mp4('end', frames, total, os.path.join(OUT, 'endscreen.mp4'),
-                  audio_inputs=[['-i', cue], ['-i', os.path.join(SFX, 'stamp.wav')], ['-i', SNAP]], audio_filter=af)
+                  audio_inputs=[['-i', cue], ['-i', os.path.join(SFX, 'stamp.wav')], ['-i', SNAP], ['-i', END_VO]], audio_filter=af)
 
 
 def make_note():
@@ -280,10 +287,76 @@ def make_note():
     im.save(os.path.join(OUT, 'subscribe.png'))
 
 
+# ---------------------------------------------------------------- (Nov 26) logo and title in one shot
+def make_introtitle():
+    """intro_title.mp4: the Chunk intro as it plays, then once the lockup has landed (frame 124) it lifts and shrinks to
+    the top of the frame, the pitch room fades up behind it, and the episode title slaps in under it, all one shot (it
+    replaces intro.mp4 + title.mp4 in the EDL)"""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage as nd
+    intro = os.path.join(OUT, 'intro.mp4')
+    d0 = os.path.join(TMP, 'introtitle_src')
+    shutil.rmtree(d0, ignore_errors=True)
+    os.makedirs(d0)
+    ff('-i', intro, '-frames:v', '140', os.path.join(d0, '%04d.png'))         # 0001.png = frame 0
+    F0, F1, TA, TOTAL = 124, 146, 142, 252                                      # lift starts/ends, title slaps, length
+    # the lockup, matted off frame 130 as a solid shape (the dark letter insides stay opaque)
+    a = np.asarray(Image.open(os.path.join(d0, '0131.png')).convert('RGB')).astype(np.float32)
+    sat = (a.max(-1) - a.min(-1)) > 50
+    solid = nd.binary_fill_holes(nd.binary_closing(sat, iterations=6))
+    al = nd.gaussian_filter(solid.astype(np.float32), 0.8)
+    lock = np.dstack([a, al * 255]).clip(0, 255).astype(np.uint8)
+    lockp = os.path.join(TMP, 'it_lock.png')
+    Image.fromarray(lock, 'RGBA').save(lockp)
+    basep = os.path.join(d0, '0011.png')                                        # the empty stage, for behind it
+    bg = os.path.join(TMP, 'title_bg.jpg')
+    ff('-ss', '3.0', '-i', os.path.join(KIT, 'pr_pitch.mp4'), '-frames:v', '1', '-q:v', '2', bg)
+    CY0, CY1, S1 = 539, 300, 0.62                                               # lockup centre y, then its end y/scale
+
+    def centred_hl(text, y, size, at, f, seed=3):
+        wipe, op = lerp(f, at, at + 8), lerp(f, at + 3, at + 7)
+        return (f'<div class="abs" style="left:0;width:{W}px;top:{y}px;display:flex;justify-content:center">'
+                f'<div style="position:relative;padding:{size * .1:.0f}px {size * .22:.0f}px {size * .06:.0f}px;transform:rotate(-1.5deg)">'
+                f'<div class="box" style="position:absolute;inset:0;transform-origin:left;background:{ORANGE};clip-path:{torn(seed)};transform:scaleX({wipe:.3f})"></div>'
+                f'<div class="t" style="position:relative;font-family:\'Abril Fatface\';line-height:1.05;white-space:nowrap;font-size:{size}px;color:{INK};opacity:{op:.3f}">{text}</div></div></div>')
+
+    frames = {}
+    for f in range(F0, TA + 36):
+        u = ease_out(lerp(f, F0, F1))
+        sc, cy = 1 + (S1 - 1) * u, CY0 + (CY1 - CY0) * u
+        body = (f'<img class="abs" src="{url(basep)}" style="left:0;top:0;width:{W}px;height:{H}px">'
+                f'<div class="abs" style="inset:0;background:url(\'{url(bg)}\') center/cover;opacity:{0.38 * lerp(f, F0 + 4, F1 + 10):.3f}"></div>'
+                f'<div class="abs" style="inset:0;box-shadow:inset 0 0 300px rgba(0,0,0,{0.8 * lerp(f, F0, F1):.3f})"></div>'
+                f'<img class="abs" src="{url(lockp)}" style="left:0;top:0;width:{W}px;height:{H}px;'
+                f'transform-origin:960px {CY0}px;transform:translateY({cy - CY0:.1f}px) scale({sc:.4f})">'
+                + centred_hl(TITLE, 462, 122, TA, f)
+                + f'<div class="abs" style="left:0;width:{W}px;top:690px;text-align:center;font-family:\'Abril Fatface\';font-size:64px;color:{TEAL};'
+                  f'opacity:{lerp(f, TA + 10, TA + 16):.3f};white-space:nowrap;text-shadow:0 3px 16px rgba(0,0,0,0.9)">{SUBTITLE}</div>'
+                + note(DATES, 1330, 790, 56, TA + 20, f, rot=-5))
+        frames[f] = f'<html><head><style>{BASE_CSS}</style></head><body>{body}</body></html>'
+    d = os.path.join(TMP, 'introtitle')
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    for k in sorted(frames):
+        shoot(frames[k], os.path.join(d, f'{k:04d}.png'))
+    for k in range(F0):                                                         # the intro itself, untouched
+        shutil.copy(os.path.join(d0, f'{k + 1:04d}.png'), os.path.join(d, f'{k:04d}.png'))
+    last = max(frames)
+    for k in range(last + 1, TOTAL):
+        shutil.copy(os.path.join(d, f'{last:04d}.png'), os.path.join(d, f'{k:04d}.png'))
+    ff('-framerate', str(FPS), '-i', os.path.join(d, '%04d.png'), '-i', intro, '-i', os.path.join(SFX, 'stamp.wav'),
+       '-filter_complex', f'[1:a]atrim=0:{F0 / FPS + 1.2:.3f},afade=t=out:st={F0 / FPS:.3f}:d=1.2,aresample=48000[j];'
+                          f'[2:a]volume=0.3,adelay={int((TA + 4) / FPS * 1000)}|{int((TA + 4) / FPS * 1000)},aresample=48000[s];'
+                          f'[j][s]amix=inputs=2:normalize=0,apad,atrim=0:{TOTAL / FPS:.4f}[a]',
+       '-map', '0:v', '-map', '[a]', '-frames:v', str(TOTAL), '-c:v', 'libx264', '-preset', 'medium', '-crf', '16',
+       '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k', '-ac', '2', os.path.join(OUT, 'intro_title.mp4'))
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     want = set(sys.argv[1:]) or {'intro', 'title', 'break', 'end', 'note'}
-    for k, fn in (('intro', make_intro), ('break', make_break), ('note', make_note), ('title', make_title), ('end', make_end)):
+    for k, fn in (('intro', make_intro), ('break', make_break), ('note', make_note), ('title', make_title), ('end', make_end), ('introtitle', make_introtitle)):
         if k in want:
             print('making', k, flush=True)
             fn()

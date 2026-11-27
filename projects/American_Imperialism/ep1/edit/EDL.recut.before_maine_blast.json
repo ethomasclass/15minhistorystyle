@@ -1,0 +1,961 @@
+{
+ "_about": "Ep 1 RECUT (Nov 24), see edit/RECUT_PLAN.md. Same schema as EDL.json. NEW OPTIONAL FIELDS (the current assemble.py ignores them; specified in RECUT_PLAN.md section c): shot \"xfade\" (seconds of dissolve into this shot, centred on its \"at\"), shot \"hold_push\" (scale added over a held tail so it never freezes dead), chapter \"tail\" (seconds held after the last word before fade_out), music \"lift\" (bed multiplier after the last word), music \"carry_out\"/\"carry_in\" (one cue continuing across a chapter join with no fade), \"_why\" (notes). 'post' values are set so today's assembler gives the same chapter lengths as 'tail'. Slates and STAND-IN labels mark new assets still to make. | Nov 25: VO lines patched in (tools/vo_patch.py), ch 6 split at the new click (span), ch 4 card-first shots; kit root = worktree renders_cut.",
+ "roots": {
+  "kit": "C:/Imperialism-Video/.claude/worktrees/imperialism-local-sessions-56f1eb/renders_cut",
+  "ep": "renders",
+  "music": "../../../music/cues",
+  "brand": "../../../brand/chunk-history/final"
+ },
+ "sequence": [
+  {
+   "type": "chapter",
+   "name": "ch01_the_locked_room",
+   "dur": 20.2,
+   "shots": [
+    {
+     "at": 0,
+     "src": "kit:coldopen.mp4",
+     "anchor": 0
+    },
+    {
+     "at": 19.333,
+     "src": "kit:co_decl_in.mp4",
+     "anchor": 19.333
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_locked_room",
+     "cue_in": 0.0,
+     "vol": 0.195,
+     "fade_in": 1.0,
+     "fade_out": 0.05,
+     "carry_out": true,
+     "from": "start",
+     "to": "end"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "name": "ch02_the_question",
+   "post": 1.52,
+   "tail": 2.0,
+   "shots": [
+    {
+     "at": 0,
+     "src": "kit:co_decl_in.mp4",
+     "anchor": -0.867
+    },
+    {
+     "at": 1.033,
+     "src": "ep:tests/declaration_pieces.mp4",
+     "anchor": 0,
+     "out": 10.9,
+     "xfade": 0.5
+    },
+    {
+     "at": 10.367,
+     "src": "kit:co_decl_out.mp4",
+     "anchor": 10.367,
+     "xfade": 0.5
+    },
+    {
+     "at": 12.1,
+     "src": "kit:coldopen.mp4",
+     "anchor": -20.2
+    },
+    {
+     "at": "Just like-0.05",
+     "src": "ep:tests/transitions/03_palace_print.mp4",
+     "anchor": "Just like-0.05",
+     "hold_push": 0.03
+    },
+    {
+     "at": 24.8,
+     "src": "ep:tests/badges.mp4",
+     "anchor": 24.8,
+     "out": 6.033,
+     "xfade": 0.2
+    },
+    {
+     "at": "We'll come back-0.05",
+     "src": "kit:coldopen.mp4",
+     "anchor": 29.81,
+     "xfade": 0.6
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_locked_room",
+     "cue_in": 20.2,
+     "vol": 0.195,
+     "fade_in": 0.05,
+     "fade_out": 1.2,
+     "carry_in": true,
+     "lift": 1.4,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_out": 0.6,
+   "_silence_was": [
+    [
+     "In 1776-0.3",
+     "The men who locked-0.4"
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/intro_title.mp4",
+   "vol": 1.0,
+   "note": "Chunk intro, then the lockup lifts and the episode title slaps in under it, one shot (Nov 26; tools/brand_beats.py introtitle)"
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/break.mp4",
+   "vol": 1.0,
+   "note": "logo snap between chapters (Chunk kit LogoBreak)"
+  },
+  {
+   "type": "chapter",
+   "name": "ch03_the_old_guard",
+   "post": 1.45,
+   "tail": 2.0,
+   "gaps": [
+    [
+     38.34,
+     1.04
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "src": "ep:tests/transitions/ch03_long_desk.mp4",
+     "anchor": 0,
+     "gapped": true,
+     "hold_push": 0.02
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_old_rule",
+     "cue_in": 0.0,
+     "vol": 0.172,
+     "fade_in": 1.0,
+     "fade_out": 1.2,
+     "lift": 1.4,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "_silence_was": [
+    [
+     "Then people found-0.1",
+     "end:gold there+1.0"
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/break.mp4",
+   "vol": 1.0,
+   "note": "logo snap between chapters (Chunk kit LogoBreak)"
+  },
+  {
+   "type": "chapter",
+   "name": "ch04_the_pitch_meeting",
+   "post": 1.44,
+   "tail": 2.0,
+   "shots": [
+    {
+     "at": 0,
+     "src": "kit:pr_j04.mp4",
+     "anchor": -0.01
+    },
+    {
+     "at": "So let's do it-0.05",
+     "src": "kit:pr_pitch.mp4",
+     "anchor": "So let's do it-0.05"
+    },
+    {
+     "at": 25.69,
+     "src": "ep:tests/board_push_imperialism.mp4",
+     "anchor": 23.623,
+     "xfade": 0.3
+    },
+    {
+     "at": "and the model-0.05",
+     "src": "ep:tests/empires_britain_push.mp4",
+     "in": 0.0,
+     "xfade": 0.2,
+     "_why": "the EMPIRES 1890 map, only Britain inked"
+    },
+    {
+     "at": "So, in this series-0.05",
+     "src": "ep:tests/transitions/question_card_ch04.mp4",
+     "anchor": 38.67,
+     "xfade": 0.2,
+     "_why": "N1 question card: the balance rocks and never settles"
+    },
+    {
+     "at": 45.387,
+     "src": "kit:pr_j05.mp4",
+     "anchor": 45.387,
+     "xfade": 0.2
+    },
+    {
+     "at": 52.813,
+     "src": "kit:docks.mp4",
+     "anchor": 51.08
+    },
+    {
+     "at": 62.237,
+     "src": "kit:pr_j06.mp4",
+     "anchor": 62.237
+    },
+    {
+     "at": 68.479,
+     "src": "ep:tests/quote_cards_3.mp4",
+     "anchor": 65.73,
+     "out": 7.95,
+     "hold_push": 0.03,
+     "xfade": 0.2
+    },
+    {
+     "at": 76.079,
+     "src": "ep:tests/explainers.mp4",
+     "anchor": 76.079,
+     "out": 12.6,
+     "hold_push": 0.03,
+     "xfade": 0.2,
+     "_why": "the coal piece ends at 12.9 s in the re-rendered reel (the sugar card starts there)"
+    },
+    {
+     "at": "Mahan wrote-0.05",
+     "src": "ep:tests/quote_cards.mp4",
+     "anchor": 81.822,
+     "out": 20.567,
+     "xfade": 0.2
+    },
+    {
+     "at": "At the same time-0.05",
+     "src": "ep:tests/transitions/07_federation.mp4",
+     "anchor": 101.449,
+     "xfade": 0.2
+    },
+    {
+     "at": 107.162,
+     "src": "kit:pr_j08.mp4",
+     "anchor": 107.162
+    },
+    {
+     "at": 109.679,
+     "src": "kit:map_pacific.mp4",
+     "anchor": 109.679
+    },
+    {
+     "at": 113.559,
+     "src": "kit:map_oahu8.mp4",
+     "anchor": 113.309,
+     "xfade": 0.5
+    },
+    {
+     "at": "Third pitch-0.05",
+     "src": "kit:pr_j09.mp4",
+     "anchor": "It belonged to the Queen-0.05",
+     "_why": "cut to the room on \"Third pitch.\"; the render starts at the queen line (pitchroom.py j09)"
+    },
+    {
+     "at": 123.284,
+     "src": "kit:church.mp4",
+     "anchor": 123.284,
+     "_why": "(Nov 26) the church held longer, to \"His pitch was\" (played at 0.82 so it runs ~5 s)",
+     "speed": 0.82
+    },
+    {
+     "at": "His pitch was-0.1",
+     "src": "ep:tests/quote_cards_3.mp4",
+     "in": 12.75,
+     "out": 20.933,
+     "hold_push": 0.03,
+     "xfade": 0.2,
+     "_why": "(Nov 26) shorter: starts on \"His pitch was\" with Our Country popping in at once"
+    },
+    {
+     "at": "In Hawaiʻi, that pitch-0.05",
+     "src": "ep:tests/pitch2/photo_desk.mp4",
+     "in": 0.0,
+     "xfade": 0.3,
+     "_why": "the missionary prints dropping onto the wooden tabletop, one per line (tools/photo_desk.py)"
+    },
+    {
+     "at": "We'll meet missionaries-0.05",
+     "src": "kit:map_pacific.mp4",
+     "in": 0.0,
+     "hold_push": 0.02,
+     "xfade": 0.3,
+     "_why": "the wall map: China across the Pacific"
+    },
+    {
+     "at": "And the last pitch-0.05",
+     "src": "kit:pr_j10.mp4",
+     "anchor": "The Scientist-0.45",
+     "xfade": 0.2,
+     "_why": "cut to the room on \"And the last pitch.\"; its first frame holds until the render starts"
+    },
+    {
+     "at": "The Scientist+1.117",
+     "src": "kit:lecture.mp4",
+     "anchor": "The Scientist-0.05",
+     "out": 19.833333333333332,
+     "_why": "(Nov 26) the hall through Spencer: \"Survival of the Fittest\" chalks onto the board as it is said (no Spencer card)"
+    },
+    {
+     "at": "the idea was that-0.3",
+     "src": "ep:tests/vocab_social.mp4",
+     "anchor": "the idea was that-0.3",
+     "hold_push": 0.02,
+     "xfade": 0.2
+    },
+    {
+     "at": "This pitch came-0.05",
+     "src": "kit:lecture.mp4",
+     "in": 19.833333333333332,
+     "xfade": 0.2,
+     "_why": "the lecture hall run: phrenology, Morton, the ladder and the hat, \"It wasn't\" (L4 to L3 in one take)"
+    },
+    {
+     "at": "Scientists today have-0.05",
+     "src": "ep:tests/pitch2/lab_hud.mp4",
+     "in": 0.0,
+     "_why": "hard cut out of the 1880s hall into a modern lab screen (tools/lab_hud.py)"
+    },
+    {
+     "at": "These pitches came-0.96",
+     "src": "kit:pr_close.mp4",
+     "in": 0.0,
+     "xfade": 0.3,
+     "hold_push": 0.02,
+     "_why": "holds (slow push) through the new last line, \"And that place was Hawaii.\""
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_pitches_long",
+     "cue_in": 0.0,
+     "vol": 0.17,
+     "fade_in": 1.0,
+     "fade_out": 1.2,
+     "lift": 1.4,
+     "from": "start",
+     "to": "end",
+     "_why": "ai_pitches with its middle repeated (crossfade at 3:02): the rewritten chapter runs past the track"
+    }
+   ],
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "_silence_was": [],
+   "_why_rewrite": "Nov 26: Preacher and Scientist rewritten (tools/vo_ch04_pitches.py); \"same man\" paragraph cut"
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/break.mp4",
+   "vol": 1.0,
+   "note": "logo snap between chapters (Chunk kit LogoBreak)"
+  },
+  {
+   "type": "chapter",
+   "name": "ch05_the_same_islands",
+   "dur": 24.17,
+   "shots": [
+    {
+     "at": 0,
+     "src": "ep:tests/vector_style_test_ch05.mp4",
+     "anchor": 0
+    },
+    {
+     "at": 16.6,
+     "src": "ep:tests/transitions/11_dive.mp4",
+     "in": 2.1,
+     "_why": "CHUNKING_REVIEW fix 2: 'They lived in Honolulu.' lands on the dive's harbor wide"
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_same_islands",
+     "cue_in": 0.0,
+     "vol": 0.143,
+     "fade_in": 1.0,
+     "fade_out": 0.05,
+     "carry_out": true,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_in": 0.6
+  },
+  {
+   "type": "chapter",
+   "name": "ch06a_the_heist",
+   "tail": 2.0,
+   "gaps": [
+    [
+     46.38,
+     1.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "src": "ep:tests/transitions/11_dive.mp4",
+     "in": 9.67
+    },
+    {
+     "at": "a tax at the border-2.0",
+     "src": "kit:harbor_sack.mp4",
+     "anchor": "a tax at the border-2.0",
+     "xfade": 0.2
+    },
+    {
+     "at": "a tax at the border-0.05",
+     "src": "ep:tests/transitions/12_13_tariff_ends.mp4",
+     "anchor": 0.27,
+     "xfade": 0.3
+    },
+    {
+     "at": 15.54,
+     "src": "kit:sugar.mp4",
+     "anchor": 14.47,
+     "xfade": 0.4
+    },
+    {
+     "at": 27.04,
+     "src": "kit:map_pearl.mp4",
+     "anchor": 25.39,
+     "xfade": 0.4
+    },
+    {
+     "at": 31.42,
+     "src": "ep:tests/transitions/15_kalakaua_head.mp4",
+     "anchor": 31.23
+    },
+    {
+     "at": 37.6,
+     "src": "ep:tests/transitions/constitution_1887.mp4",
+     "anchor": 37.6,
+     "xfade": 0.2
+    },
+    {
+     "at": 44.733,
+     "src": "ep:tests/declaration_pieces.mp4",
+     "anchor": 33.833,
+     "out": 14.033,
+     "gapped": true
+    },
+    {
+     "at": 46.54,
+     "src": "ep:tests/ex_tariff_1890.mp4",
+     "anchor": 46.29,
+     "out": 32.733,
+     "hold_push": 0.02,
+     "xfade": 0.2,
+     "_why": "tariff 1890 alone (dotted box fixed Nov 25)"
+    },
+    {
+     "at": 79.99,
+     "src": "ep:tests/quote_cards_2.mp4",
+     "anchor": 59.957,
+     "out": 28.833,
+     "xfade": 0.2,
+     "hold_push": 0.02,
+     "_why": "the Queen's card holds to the click; the committee room now starts only after it (Nov 26)"
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_same_islands",
+     "cue_in": 24.17,
+     "vol": 0.143,
+     "fade_in": 0.05,
+     "fade_out": 1.2,
+     "carry_in": true,
+     "lift": 1.4,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_out": 0.6,
+   "overlays": [],
+   "stem": "ch06_the_heist",
+   "span": [
+    0.0,
+    90.445
+   ],
+   "_silence_was": [
+    [
+     44.733,
+     46.54
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/break.mp4",
+   "vol": 1.0
+  },
+  {
+   "type": "chapter",
+   "name": "ch06b_the_heist",
+   "tail": 2.0,
+   "gaps": [
+    [
+     140.53,
+     1.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 90.445,
+     "src": "kit:committee.mp4",
+     "anchor": "In January 1893-0.05",
+     "_why": "the room from black after the click; bare table through \"Committee of Safety\", hard cut to the rifles on \"rifles\" (Nov 26)"
+    },
+    {
+     "at": 101.91,
+     "src": "ep:tests/vocab_cards.mp4",
+     "anchor": 88.897,
+     "out": 17.0,
+     "xfade": 0.2
+    },
+    {
+     "at": "This one had help-0.1",
+     "src": "kit:committee.mp4",
+     "anchor": "In January 1893-0.05",
+     "_why": "back to the rifles for \"This one had help.\""
+    },
+    {
+     "at": "The help came-0.05",
+     "src": "kit:harbor.mp4",
+     "anchor": "The help came-0.1",
+     "_why": "straight cut from the lamplit room to the harbor in daylight on \"The help\" (replaces the window fly-through, Nov 26)"
+    },
+    {
+     "at": 113.147,
+     "src": "kit:harbor_wipe.mp4",
+     "anchor": 113.147,
+     "_why": "H2 end without the crossing cutter (its untextured hull read as a grey slab); dissolves to the street"
+    },
+    {
+     "at": 114.66,
+     "src": "kit:landing.mp4",
+     "anchor": 114.66,
+     "xfade": 0.35
+    },
+    {
+     "at": 118.15,
+     "src": "ep:tests/vocab_cards.mp4",
+     "anchor": 100.85,
+     "out": 23.167,
+     "xfade": 0.2
+    },
+    {
+     "at": "The Queen would not-0.05",
+     "src": "ep:tests/quote_cards.mp4",
+     "anchor": 79.57,
+     "out": 55.867,
+     "xfade": 0.2
+    },
+    {
+     "at": 133.97,
+     "src": "ep:tests/qc_dole.mp4",
+     "anchor": 133.621,
+     "xfade": 0.2,
+     "_why": "Sanford Dole card alone, ends on his name (the fruit-cup joke moved to James, Nov 25)"
+    },
+    {
+     "at": 137.351,
+     "src": "kit:govbuilding.mp4",
+     "anchor": 137.351,
+     "xfade": 0.2,
+     "hold_push": 0.02,
+     "_why": "flag raise holds to the protectorate card (the Declaration tease that flashed here is gone, Nov 26)"
+    },
+    {
+     "at": 140.53,
+     "src": "ep:tests/vocab_cards.mp4",
+     "anchor": 117.273,
+     "out": 28.2,
+     "xfade": 0.2
+    },
+    {
+     "at": "The planters told-0.05",
+     "src": "ep:tests/transitions/planters_washington.mp4",
+     "anchor": 144.62,
+     "xfade": 0.2,
+     "_why": "N5+N6: the planters' claim (labelled as theirs), then Cleveland and Blount's line to Honolulu; ends on the clear desk"
+    },
+    {
+     "at": 158.87,
+     "src": "ep:tests/quote_cards.mp4",
+     "anchor": 103.003,
+     "out": 70.3,
+     "hold_push": 0.03,
+     "xfade": 0.2
+    },
+    {
+     "at": 174.94,
+     "src": "ep:tests/transitions/ch06_holds.mp4",
+     "anchor": 174.94
+    },
+    {
+     "at": 179.411,
+     "src": "kit:govbuilding.mp4",
+     "anchor": 172.978,
+     "xfade": 0.3
+    },
+    {
+     "at": "A few years later-0.05",
+     "src": "kit:pineapple.mp4",
+     "anchor": "A few years later-0.05",
+     "xfade": 0.3
+    },
+    {
+     "at": 188.91,
+     "src": "ep:tests/transitions/19_dole_payoff.mp4",
+     "anchor": 188.91
+    },
+    {
+     "at": 193.25,
+     "src": "ep:tests/vocab_cards.mp4",
+     "anchor": 165.01,
+     "out": 34.667,
+     "xfade": 0.2,
+     "_why": "starts after the protectorate card has cleared (it flashed after the Dole gag, Nov 26)"
+    },
+    {
+     "at": 199.48,
+     "src": "kit:senate.mp4",
+     "anchor": 199.48,
+     "out": 6.5,
+     "hold_push": 0.02,
+     "xfade": 0.3
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_heist",
+     "cue_in": 0.0,
+     "vol": 0.162,
+     "fade_in": 0.8,
+     "fade_out": 1.2,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_out": 0.6,
+   "overlays": [
+    {
+     "png": "ep:brand/subscribe.png",
+     "at": "hit subscribe-0.2",
+     "to": "end",
+     "fade": 0.3,
+     "note": "mid-video subscribe reminder, on the voiced plug"
+    }
+   ],
+   "stem": "ch06_the_heist",
+   "span": [
+    90.445,
+    null
+   ],
+   "fade_in": 0.6,
+   "_silence_was": [
+    [
+     "end:Committee of Safety",
+     "The help came-0.2"
+    ],
+    [
+     130.01,
+     133.91
+    ],
+    [
+     139.4,
+     "end:the American flag+1.5"
+    ],
+    [
+     175.2,
+     179.3
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/break.mp4",
+   "vol": 1.0,
+   "note": "logo snap between chapters (Chunk kit LogoBreak)"
+  },
+  {
+   "type": "chapter",
+   "name": "ch07_he_has_we_have",
+   "post": 1.45,
+   "tail": 2.0,
+   "shots": [
+    {
+     "at": 0,
+     "src": "ep:tests/declaration_pieces.mp4",
+     "anchor": -16.6,
+     "out": 36.9,
+     "hold_push": 0.02
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_charge",
+     "cue_in": 0.0,
+     "vol": 0.182,
+     "fade_in": 0.6,
+     "fade_out": 1.2,
+     "lift": 1.3,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "_silence_was": [
+    [
+     "For taking away-0.15",
+     "That was what-0.2"
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/break.mp4",
+   "vol": 1.0,
+   "note": "logo snap between chapters (Chunk kit LogoBreak)"
+  },
+  {
+   "type": "chapter",
+   "name": "ch08_under_protest",
+   "post": 1.39,
+   "tail": 2.0,
+   "shots": [
+    {
+     "at": 0,
+     "src": "ep:tests/transitions/ch08_rising_1895.mp4",
+     "anchor": 0.0,
+     "_why": "N4: the January 1895 rising on the Honolulu relief"
+    },
+    {
+     "at": 6.64,
+     "src": "kit:co_later_light.mp4",
+     "anchor": 6.64,
+     "xfade": 0.4
+    },
+    {
+     "at": 10.41,
+     "src": "ep:tests/transitions/21_abdication.mp4",
+     "anchor": 10.41,
+     "xfade": 0.3
+    },
+    {
+     "at": 13.1,
+     "src": "ep:tests/quote_cards_2.mp4",
+     "anchor": 7.223,
+     "out": 13.667,
+     "xfade": 0.2
+    },
+    {
+     "at": 20.96,
+     "src": "ep:tests/quote_cards.mp4",
+     "anchor": -49.69,
+     "out": 75.733,
+     "xfade": 0.2
+    },
+    {
+     "at": 24.34,
+     "src": "ep:tests/transitions/ch08_she_wrote.mp4",
+     "anchor": 24.3
+    },
+    {
+     "at": 28.7,
+     "src": "ep:tests/transitions/20_petition_table.mp4",
+     "anchor": 28.7,
+     "xfade": 0.3
+    },
+    {
+     "at": 43.08,
+     "src": "kit:senate_reveal.mp4",
+     "anchor": 42.34,
+     "hold_push": 0.02
+    },
+    {
+     "at": "In 1898-0.05",
+     "src": "ep:tests/transitions/ch08_title_1898.mp4",
+     "anchor": 44.57,
+     "xfade": 0.25,
+     "_why": "N8: Hawaii's Story title page"
+    },
+    {
+     "at": 47.2,
+     "src": "ep:tests/quote_cards.mp4",
+     "anchor": -28.883,
+     "out": 93.233,
+     "xfade": 0.3
+    },
+    {
+     "at": 63.12,
+     "src": "kit:co_flag_swap.mp4",
+     "anchor": 63.12,
+     "xfade": 0.2
+    },
+    {
+     "at": 67.78,
+     "src": "ep:tests/explainers.mp4",
+     "anchor": 7.16,
+     "out": 74.267,
+     "hold_push": 0.02,
+     "xfade": 0.2
+    }
+   ],
+   "music": [
+    {
+     "cue": "rc_resolve_long",
+     "cue_in": 4.0,
+     "vol": 0.254,
+     "fade_in": 1.5,
+     "fade_out": 2.0,
+     "lift": 1.2,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "gaps": [],
+   "silence": []
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/break.mp4",
+   "vol": 1.0,
+   "note": "logo snap between chapters (Chunk kit LogoBreak)"
+  },
+  {
+   "type": "chapter",
+   "name": "ch09_back_to_the_question",
+   "post": 1.5,
+   "tail": 2.0,
+   "gaps": [
+    [
+     20.03,
+     2.0
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "src": "ep:tests/transitions/question_card_ch09.mp4",
+     "anchor": 0.0,
+     "_why": "N1 question card, opening ch 9"
+    },
+    {
+     "at": 6.14,
+     "src": "ep:tests/badges.mp4",
+     "anchor": -0.193,
+     "out": 18.367,
+     "hold_push": 0.02,
+     "xfade": 0.2
+    },
+    {
+     "at": 18.873,
+     "src": "ep:tests/declaration_pieces.mp4",
+     "anchor": -18.027,
+     "out": 43.1,
+     "gapped": true
+    },
+    {
+     "at": 22.57,
+     "src": "ep:tests/declaration_pieces.mp4",
+     "anchor": -20.53,
+     "out": 60.7
+    },
+    {
+     "at": 40.2,
+     "src": "ep:tests/transitions/23_ledger_off.mp4",
+     "anchor": 40.2
+    },
+    {
+     "at": 46.0,
+     "src": "kit:map_quiet.mp4",
+     "anchor": 38.59,
+     "xfade": 0.6
+    },
+    {
+     "at": 55.42,
+     "src": "ep:tests/transitions/apology.mp4",
+     "anchor": 55.12,
+     "xfade": 0.3
+    },
+    {
+     "at": 61.68,
+     "src": "ep:tests/transitions/question_level.mp4",
+     "anchor": 61.68,
+     "xfade": 0.3
+    },
+    {
+     "at": 68.4,
+     "src": "kit:co_window_push.mp4",
+     "anchor": 68.4,
+     "xfade": 0.5
+    },
+    {
+     "at": 70.533,
+     "src": "kit:co_window_room.mp4",
+     "anchor": 70.533
+    },
+    {
+     "at": 77.42,
+     "src": "ep:tests/transitions/maine_tease.mp4",
+     "anchor": 77.42,
+     "hold_push": 0.02,
+     "xfade": 0.2
+    }
+   ],
+   "music": [
+    {
+     "cue": "ai_reckoning",
+     "cue_in": 20.0,
+     "vol": 0.166,
+     "fade_in": 1.5,
+     "fade_out": 0.05,
+     "carry_out": true,
+     "from": "start",
+     "to": "end"
+    }
+   ],
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "_silence_was": [
+    [
+     18.873,
+     "This series keeps-0.4"
+    ],
+    [
+     "Except the asking-0.1",
+     "end:Except the asking+0.6"
+    ]
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "ep:brand/endscreen.mp4",
+   "vol": 1.0,
+   "note": "20 s end screen (YouTube slots: videoA 1120,175 604x340; videoB 1120,610 604x340; subscribe circle c(380,760) r150); ai_reckoning carried on from ch09, voiced thanks + subscribe"
+  }
+ ]
+}
