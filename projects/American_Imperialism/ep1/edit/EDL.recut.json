@@ -607,6 +607,13 @@
      "xfade": 0.2
     },
     {
+     "at": "and he asked for the Queen-0.1",
+     "src": "ep:tests/transitions/liliu_crown.mp4",
+     "in": 0.0,
+     "xfade": 0.2,
+     "_why": "(Nov 26) fills the black hold after the Cleveland card: her sprite (queen3 pb1) and a teal crown drawn on, \"put back on her throne\" (tools/liliu_crown.py)"
+    },
+    {
      "at": 174.94,
      "src": "ep:tests/transitions/ch06_holds.mp4",
      "anchor": 174.94
@@ -824,14 +831,14 @@
    ],
    "music": [
     {
-     "cue": "rc_resolve_long",
-     "cue_in": 4.0,
-     "vol": 0.254,
+     "cue": "ai_question",
+     "cue_in": 0.0,
+     "vol": 0.2,
      "fade_in": 1.5,
      "fade_out": 2.0,
-     "lift": 1.2,
      "from": "start",
-     "to": "end"
+     "to": "end",
+     "_why": "(Nov 26, the user's pick) \"The Question\" in place of the rc_resolve temp"
     }
    ],
    "fade_in": 0.6,
@@ -948,12 +955,13 @@
     {
      "cue": "sfx_maine_boom",
      "cue_in": 0.0,
-     "vol": 0.6,
+     "vol": 0.4,
      "fade_in": 0.02,
      "fade_out": 1.0,
      "from": "blew up-0.05",
      "to": "Or with a newspaper+0.6",
-     "_why": "the explosion (sfx/explosion_distant.wav)"
+     "_why": "the explosion (sfx/explosion_distant.wav)",
+     "sfx": true
     }
    ],
    "fade_in": 0.6,
@@ -975,5 +983,15 @@
    "vol": 1.0,
    "note": "20 s end screen (YouTube slots: videoA 1120,175 604x340; videoB 1120,610 604x340; subscribe circle c(380,760) r150); ai_reckoning carried on from ch09, voiced thanks + subscribe"
   }
- ]
+ ],
+ "mix": {
+  "music_lufs": -32.0,
+  "duck": true,
+  "duck_thresh_db": -32,
+  "duck_ratio": 2,
+  "duck_attack": 40,
+  "duck_release": 600,
+  "no_lift": true,
+  "_why": "(Nov 26) every music bed level-matched to -32 LUFS (14 LU under the -18 LUFS voice) and ducked ~6 dB under the narration; the tail lifts are off"
+ }
 }

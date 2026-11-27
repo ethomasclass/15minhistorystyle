@@ -189,6 +189,40 @@ T_MORE, T_SUB = round((END_VO_AT + 1.54) * FPS), round((END_VO_AT + 3.0) * FPS) 
 END_CUE, END_CUE_IN, END_CUE_VOL = 'ai_reckoning', 20.0 + 86.27, 0.166
 
 
+def end_cue_vol():
+    """(Nov 26) the level ch09 plays the cue at, so the join doesn't step: with the EDL's "mix" on, the assembler sets each bed
+    to music_lufs from the cue's measured loudness (build/vo_cut/cue_lufs.json); otherwise the old fixed level"""
+    try:
+        e = json.load(open(os.path.join(EP, 'edit', 'EDL.recut.json'), encoding='utf-8'))
+        tgt = e.get('mix', {}).get('music_lufs')
+        c = json.load(open(os.path.join(EP, 'build', 'vo_cut', 'cue_lufs.json')))
+        k = next(k for k in c if k.startswith(f'{END_CUE}.mp3|20.00|'))
+        return 10 ** ((tgt - c[k]) / 20) if tgt is not None else END_CUE_VOL
+    except Exception:
+        return END_CUE_VOL
+
+
+def end_audio_filter(total):
+    return (f'[1:a]atrim=start={END_CUE_IN:.3f},asetpts=PTS-STARTPTS,volume={end_cue_vol():.4f},afade=t=out:st={total / FPS - 3:.2f}:d=3,'
+            f'aresample=48000[m];'
+            f'[2:a]volume=0.28,adelay=133|133,aresample=48000[s1];'
+            f'[3:a]atrim=0:{36 / FPS:.4f},volume=0.3,adelay=333|333,aresample=48000[s2];'
+            f'[4:a]aresample=48000,adelay={int(END_VO_AT * 1000)}:all=1[vo];'
+            f'[m][s1][s2][vo]amix=inputs=4:normalize=0:duration=first,apad,atrim=0:{total / FPS:.4f}[a]')
+
+
+def make_endaudio():
+    """the end screen's sound only, remixed onto its existing picture (no re-shoot of the frames)"""
+    src = os.path.join(OUT, 'endscreen.mp4')
+    tmp = os.path.join(TMP, 'endscreen_remix.mp4')
+    total = END_FRAMES
+    ff('-i', src, '-i', os.path.join(MUSIC, END_CUE + '.mp3'), '-i', os.path.join(SFX, 'stamp.wav'), '-i', SNAP, '-i', END_VO,
+       '-filter_complex', end_audio_filter(total), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+       '-ar', '48000', '-ac', '2', '-t', f'{total / FPS:.4f}', tmp)
+    shutil.move(tmp, src)
+    print('end screen music at', round(end_cue_vol(), 4))
+
+
 def ship_svg():
     """the topic prop: one of the board map's steamships, cut out in coral with the teal trace"""
     return (f'<svg width="330" height="190" viewBox="-80 -80 160 92" style="overflow:visible">'
@@ -258,12 +292,7 @@ def make_end():
     frames[0] = end_frame(0)
     cue = os.path.join(MUSIC, END_CUE + '.mp3')
     total = END_FRAMES
-    af = (f'[1:a]atrim=start={END_CUE_IN:.3f},asetpts=PTS-STARTPTS,volume={END_CUE_VOL},afade=t=out:st={total / FPS - 3:.2f}:d=3,'
-          f'aresample=48000[m];'
-          f'[2:a]volume=0.28,adelay=133|133,aresample=48000[s1];'
-          f'[3:a]atrim=0:{36 / FPS:.4f},volume=0.3,adelay=333|333,aresample=48000[s2];'
-          f'[4:a]aresample=48000,adelay={int(END_VO_AT * 1000)}:all=1[vo];'
-          f'[m][s1][s2][vo]amix=inputs=4:normalize=0:duration=first,apad,atrim=0:{total / FPS:.4f}[a]')
+    af = end_audio_filter(total)
     frames_to_mp4('end', frames, total, os.path.join(OUT, 'endscreen.mp4'),
                   audio_inputs=[['-i', cue], ['-i', os.path.join(SFX, 'stamp.wav')], ['-i', SNAP], ['-i', END_VO]], audio_filter=af)
 
@@ -356,7 +385,7 @@ def make_introtitle():
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     want = set(sys.argv[1:]) or {'intro', 'title', 'break', 'end', 'note'}
-    for k, fn in (('intro', make_intro), ('break', make_break), ('note', make_note), ('title', make_title), ('end', make_end), ('introtitle', make_introtitle)):
+    for k, fn in (('intro', make_intro), ('break', make_break), ('note', make_note), ('title', make_title), ('end', make_end), ('introtitle', make_introtitle), ('endaudio', make_endaudio)):
         if k in want:
             print('making', k, flush=True)
             fn()

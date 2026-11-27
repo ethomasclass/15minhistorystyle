@@ -304,6 +304,11 @@ def build_chapter(cfg, R):
     mix_chapter(cfg, R, aud)
     out = os.path.join(BUILD, R['name'] + '.mp4')
     fi, fo, D = R.get('fade_in', 0.0), R.get('fade_out', 0.0), R['dur']
+    # (Nov 26) a cue carried across the join keeps going: the picture dips, the sound doesn't (it blipped into the end screen)
+    if any(m.get('carry_out') for m in R['musicr']):
+        fo = 0.0
+    if any(m.get('carry_in') for m in R['musicr']):
+        fi = 0.0
     # the chapter's own audio with its dips, kept as PCM for the final join (c6)
     af = ','.join(([f'afade=t=in:d={fi}'] if fi else []) + ([f'afade=t=out:st={D - fo:.3f}:d={fo}'] if fo else [])) or 'anull'
     run(['ffmpeg', '-y', '-v', 'error', '-i', aud, '-af', af, '-t', f'{D:.4f}', '-c:a', 'pcm_s16le', '-ar', '48000',
@@ -333,6 +338,22 @@ def probe_frames(p):
                     'stream=nb_read_packets', '-of', 'csv=p=0', p]).strip())
 
 
+_LUFS_CACHE = os.path.join(BUILD, 'cue_lufs.json')
+
+
+def cue_lufs(path, cin, dur):
+    """integrated loudness of the part of a cue that's used (cached in build/<BUILD_DIR>/cue_lufs.json)"""
+    import json as _j
+    c = _j.load(open(_LUFS_CACHE)) if os.path.exists(_LUFS_CACHE) else {}
+    k = f'{os.path.basename(path)}|{cin:.2f}|{dur:.1f}|{os.path.getmtime(path):.0f}'
+    if k not in c:
+        o = subprocess.run(['ffmpeg', '-hide_banner', '-ss', f'{cin:.3f}', '-t', f'{max(dur, 3.0):.3f}', '-i', path, '-af', 'ebur128',
+                            '-f', 'null', '-'], capture_output=True, text=True).stderr
+        c[k] = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
+        _j.dump(c, open(_LUFS_CACHE, 'w'), indent=0)
+    return c[k]
+
+
 def mix_chapter(cfg, R, out):
     """narration plus each music cue (trimmed, delayed, faded, silenced in the windows) -> 48 kHz stereo wav"""
     ins = ['-f', 'lavfi', '-t', f"{R['dur']:.4f}", '-i', 'anullsrc=r=48000:cl=stereo', '-i', R['wav']]
@@ -341,6 +362,7 @@ def mix_chapter(cfg, R, out):
     nv = len(cuts) - 1
     fl = [f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume={R.get('voice_gain', 1.0)},asplit={nv}" + ''.join(f'[n{i}]' for i in range(nv))]
     mix = ['[0:a]']
+    beds, sfxs = [], []
     shift = R['pre']
     for i in range(nv):
         fl.append(f"[n{i}]atrim=start={cuts[i]:.4f}:end={cuts[i + 1]:.4f},asetpts=PTS-STARTPTS,"
@@ -355,19 +377,34 @@ def mix_chapter(cfg, R, out):
         fi = 0.0 if m.get('carry_in') else m.get('fade_in', 0.6)       # c5: a carried cue runs on through the join
         fo = 0.0 if m.get('carry_out') else m.get('fade_out', 1.0)
         vol = m.get('vol', 0.15)
+        MX = cfg.get('mix', {})
+        if MX.get('music_lufs') is not None and not m.get('sfx'):      # (Nov 26) every bed at one level; 'trim' in dB per cue
+            vol = 10 ** ((MX['music_lufs'] + m.get('trim', 0.0) - cue_lufs(os.path.join(cfg['roots']['music'], m['cue'] + '.mp3'),
+                                                                             m.get('cue_in', 0.0), L)) / 20)
         expr = f"{vol}"
         for a, b in R['sil']:                     # music drops out (fast fade) inside each silence window
             if b > m['a'] and a < m['b']:
                 a0, b0 = a - m['a'], b - m['a']
                 expr += f"*(1-clip((t-({a0:.3f}-0.08))/0.08,0,1)*clip((({b0:.3f}+0.25)-t)/0.25,0,1))"
-        if m.get('lift', 1.0) != 1.0:             # c4: the bed lifts in the tail, 0.3 s after the last word, over 0.6 s
+        if m.get('lift', 1.0) != 1.0 and not cfg.get('mix', {}).get('no_lift'):             # c4: the bed lifts in the tail, 0.3 s after the last word, over 0.6 s
             L0 = R['last'] + 0.3 - m['a']
             expr += f"*(1+({m['lift']}-1)*clip((t-{L0:.3f})/0.6,0,1))"
         fades = (f",afade=t=in:d={fi}" if fi else '') + (f",afade=t=out:st={max(0.0, L - fo):.3f}:d={fo}" if fo else '')
         fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start={m.get('cue_in', 0.0):.3f}:duration={L:.3f},"
                   f"asetpts=PTS-STARTPTS,volume='{expr}':eval=frame{fades},"
                   f"adelay={int(round(m['a'] * 1000))}:all=1[m{j}]")
-        mix.append(f'[m{j}]')
+        (sfxs if m.get('sfx') else beds).append(f'[m{j}]')
+    MX = cfg.get('mix', {})
+    vox = [x for x in mix if x.startswith('[v')]
+    if beds and MX.get('duck'):                # (Nov 26) the beds duck under the voice, and come back in the pauses
+        fl.append(''.join(vox) + f"amix=inputs={len(vox)}:normalize=0,asplit=2[vx][k0];[k0]apad[key]")   # padded: the ducker would stop when the voice ends
+        fl.append(''.join(beds) + f"amix=inputs={len(beds)}:normalize=0[bed]")
+        thr = 10 ** (MX.get('duck_thresh_db', -32) / 20)
+        fl.append(f"[bed][key]sidechaincompress=threshold={thr:.5f}:ratio={MX.get('duck_ratio', 2)}:attack={MX.get('duck_attack', 40)}:"
+                  f"release={MX.get('duck_release', 600)}:knee=4[bedd]")
+        mix = ['[0:a]', '[vx]', '[bedd]'] + sfxs
+    else:
+        mix = mix + beds + sfxs
     fl.append(''.join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first[out]")
     run(['ffmpeg', '-y', '-v', 'error'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-t', f"{R['dur']:.4f}",
                                                  '-c:a', 'pcm_s16le', out])
