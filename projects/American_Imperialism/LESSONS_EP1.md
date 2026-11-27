@@ -153,8 +153,8 @@ out of footage:
 - **Back up before every change** (`*.pre_<change>` scripts, `*_before_<change>` renders, `EDL.recut.before_<change>.json`).
   They made every rollback painless. The `*_before_*` renders are git-ignored (they total about 1 GB); scripts and EDL
   backups are committed.
-- **Git:** keep any single file under 100 MB (GitHub's limit); the 720p preview is about 83 MB. Large final masters
-  belong in Git LFS, as the older projects' renders do.
+- **Git:** never commit renders. Finished videos and previews go to the USB SSD (`D:\15minhistory_renders`); GitHub LFS filled
+  to 90% with old masters and previews. Keep any single committed file under 100 MB.
 - **Record picks in the repo** the moment Ellis makes them: thumbnail (V4, `thumbs/V4_diagonal_teal_left.jpg`), title,
   music, sprite choices. Write them into `ep1/review/YouTube_description.md` and this project's notes.
 
@@ -178,8 +178,13 @@ out of footage:
 
 Loose ends the record turned up. Some belong to the Ep 1 master, some to Ep 2.
 
-- **The 1080p master** is not rendered yet (`assemble.py --full`); the chapter times in the description come from the 720p
-  preview.
+- **Renders now live on the USB SSD**, not in git (Nov 27): `D:\15minhistory_renders\<same repo path>`. The Ep 1 master is
+  `D:\15minhistory_renders\projects\American_Imperialism\ep1\renders\American_Imperialism_Ep1_America_Changes_Course_1080p.mp4`
+  (1920x1080, 14:15, -14.3 LUFS). `projects/**/renders/**/*.mp4` and `review/**/*.mp4` are git-ignored. Ep 1's assembler inputs
+  (`renders/tests`, `renders/brand`) stay on disk, untracked, with a copy under `_assembler_inputs` on the SSD.
+- **GitHub LFS storage** was at about 90%. Removing files doesn't free it; a purged copy of the repo (every branch, no video
+  files) is on the SSD at `D:\15minhistory_purge`, with the steps to replace the GitHub repo in `PURGE_STEPS.md` there. Until
+  that's done, the usage stays where it is (but won't grow).
 - **Silence in the logo-and-title shot:** about 3 s with no sound after the jingle ends and before the chapter-break click.
   The music plan says the intro, title and click carry no music; Ellis's "no silence, click to click" rule may want a soft bed
   there. Ask.

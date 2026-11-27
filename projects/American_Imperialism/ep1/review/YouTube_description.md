@@ -61,8 +61,8 @@ american imperialism, hawaii annexation, queen liliuokalani, overthrow of hawaii
 - **Altered or synthetic content (YouTube Studio checkbox only, never in the description): Yes.** The 3D scenes and the sprite
   characters are illustrations that could pass for depictions of real events, several plates were generated with Flow, and the
   narration is a voice clone.
-- **Video file:** the 1080p master is still to render; the chapter times above come from the 14:15 preview cut, which the master
-  matches.
+- **Video file:** `D:\15minhistory_renders\projects\American_Imperialism\ep1\renders\American_Imperialism_Ep1_America_Changes_Course_1080p.mp4`
+  (1920x1080, 14:15, -14.3 LUFS, on the USB SSD). The chapter times above match it.
 - **Thumbnail:** `../thumbs/V4_diagonal_teal_left.jpg` (the pick, Nov 26).
 - **End screen:** subscribe element plus two video elements over the two drawn frames in the last 20 seconds.
 - **Pinned comment:** Betrayal or expression? Where do you land after this one?
