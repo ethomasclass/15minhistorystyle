@@ -3,7 +3,7 @@
 Written Nov 29, 2026, when Ep 2 ("Outside the Gate") was finished. Ellis is uploading Ep 2 draft v2 at its current
 resolution; no final full-res 3D renders were made.
 
-**Read first, in order:** this file, `../EP3_ROAD_TO_CHINA_OUTLINE.md`, `FACTS.md`, `../LESSONS_EP1.md` (section 10 is
+**Read first, in order:** this file, `../PRODUCTION_PLAYBOOK.md` (how the series is made: style, explainers, maps, sprites, Blender, sound, cues, edit), `../EP3_ROAD_TO_CHINA_OUTLINE.md`, `FACTS.md`, `../LESSONS_EP1.md` (section 10 is
 the checklist), then `../ep2/HANDOFF_EP2.md` for how Ep 2 was laid out. The Ep 2 lessons below add to Ep 1's.
 
 ## Where Ep 2 ended up (reuse all of this)
