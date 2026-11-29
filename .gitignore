@@ -11,3 +11,10 @@ projects/American_Imperialism/ep1/renders/**/*_before_*.mp4
 # Renders live on the USB SSD (D:minhistory_renders), not in git (Nov 27, 2026: GitHub LFS was at 90%)
 projects/**/renders/**/*.mp4
 projects/**/review/**/*.mp4
+projects/American_Imperialism/ep2/build/
+# Ep 2 ambience library: the generated .wav/.mp3 stay on disk (tools/sfx_gen.py remakes them); SFX_MANIFEST.md is versioned
+projects/American_Imperialism/ep2/sfx/*.wav
+projects/American_Imperialism/ep2/sfx/raw/
+# Ep 2 narration: the ElevenLabs request cache and superseded takes stay on disk
+projects/American_Imperialism/ep2/public/audio/cache/
+projects/American_Imperialism/ep2/public/audio/old/

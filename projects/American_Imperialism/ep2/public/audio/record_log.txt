@@ -1,0 +1,58 @@
+== ch02_the_question
+  paragraph 1/1: 39.4s
+ch02_the_question.wav: -23.1 LUFS / -1.9 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +5.1 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch02_the_question.wav (40.7s, 118 words)
+ch02_the_question: 0.6s of silence at 22.61s, before 'The people have'; duration now 41.30s
+ch02_the_question: 0.6 s before 'The people have'
+== ch03_cuba_s_war
+  paragraph 1/1: 106.3s
+ch03_cuba_s_war.wav: -22.9 LUFS / -1.6 dBTP  ->  -18.2 LUFS / -1.0 dBTP  (gain +4.9 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch03_cuba_s_war.wav (107.6s, 319 words)
+ch03_cuba_s_war: 0.6s of silence at 46.09s, before "You'll hear what"; duration now 108.16s
+ch03_cuba_s_war: 0.6 s before "You'll hear what"
+== ch04_the_newspaper_war
+  paragraph 1/1: 74.8s
+ch04_the_newspaper_war.wav: -22.3 LUFS / -0.9 dBTP  ->  -18.2 LUFS / -1.0 dBTP  (gain +4.3 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch04_the_newspaper_war.wav (76.1s, 225 words)
+== ch05_pushed
+  paragraph 1/1: 81.9s
+ch05_pushed.wav: -22.7 LUFS / -1.7 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.7 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch05_pushed.wav (83.2s, 228 words)
+== ch06_the_maine
+  paragraph 1/1: 132.1s
+ch06_the_maine.wav: -22.9 LUFS / -1.2 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.9 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch06_the_maine.wav (133.4s, 416 words)
+ch06_the_maine: 0.6s of silence at 110.25s, before 'That promise comes'; duration now 134.04s
+ch06_the_maine: 0.6s of silence at 129.47s, before 'Nobody knew in'; duration now 134.65s
+ch06_the_maine: 0.6 s before 'That promise comes'
+ch06_the_maine: 0.6 s before 'Nobody knew in'
+== ch07_a_splendid_little_war
+  paragraph 1/1: 104.0s
+ch07_a_splendid_little_war.wav: -22.5 LUFS / -1.5 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch07_a_splendid_little_war.wav (105.3s, 320 words)
+ch07_a_splendid_little_war: 0.6s of silence at 27.51s, before 'No one had'; duration now 105.87s
+ch07_a_splendid_little_war: 0.6 s before 'No one had'
+== ch08_the_gate_again
+  paragraph 1/1: 71.9s
+ch08_the_gate_again.wav: -22.3 LUFS / -1.6 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +4.3 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch08_the_gate_again.wav (73.2s, 208 words)
+== ch09_he_has_we_have
+  paragraph 1/1: 25.5s
+ch09_he_has_we_have.wav: -22.0 LUFS / -2.7 dBTP  ->  -18.0 LUFS / -0.9 dBTP  (gain +4.0 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch09_he_has_we_have.wav (26.8s, 69 words)
+== ch10_two_letters
+  paragraph 1/1: 44.7s
+ch10_two_letters.wav: -22.6 LUFS / -2.5 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.6 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch10_two_letters.wav (46.0s, 135 words)
+ch10_two_letters: 0.6s of silence at 25.52s, before 'The other letter'; duration now 46.58s
+ch10_two_letters: 0.6 s before 'The other letter'
+== ch11_back_to_the_question
+  paragraph 1/1: 62.1s
+ch11_back_to_the_question.wav: -22.5 LUFS / -1.3 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch11_back_to_the_question.wav (63.4s, 184 words)
+ch11_back_to_the_question: 0.6s of silence at 59.33s, before 'This time, the'; duration now 63.97s
+ch11_back_to_the_question: 0.6 s before 'This time, the'
+== ch12_end_screen
+  paragraph 1/1: 8.0s
+ch12_end_screen.wav: -21.8 LUFS / -2.4 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +3.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep2\tools\..\public\audio\ch12_end_screen.wav (9.3s, 24 words)
