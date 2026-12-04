@@ -6,7 +6,8 @@ starting any episode. The details live in the files it points to.
 
 Paths: **project** = `C:\15minhistorystyle\projects\American_Imperialism\` (git repo `15minhistorystyle`);
 **render repo** = `C:\Imperialism-Video\` (worktree `.claude\worktrees\american-imperialism-ep2-6731ee`); **renders** =
-`D:\15minhistory_renders\projects\American_Imperialism\<ep>\renders\` (USB SSD, never in git).
+`C:\15minhistory_renders\projects\American_Imperialism\<ep>\renders\` (on C: since Nov 30, 2026, never in git; the USB SSD
+D: has a corrupted file system and is not used until it's repaired).
 
 ---
 
@@ -107,6 +108,31 @@ Notes for step 3:
 - G1: front walk (`ga`);
 - the 3/4 walk is `wa`, and the 3/4-back walk is `ha`;
 - P1/P2: poses (`pa`).
+
+**Body proportions (Dec 1, Ellis):**
+- Every character concept and sprite prompt says "realistic adult proportions, about 7.5 heads tall, a normal adult head
+  size (not big-headed or chibi), long legs".
+- Measure the concept before any sheets (total height divided by top-of-head-to-neck: 7-7.5).
+- One adult scale for every group in a scene.
+- Why: without it Flow draws stocky ~6-head figures. The Ep 3 Kawit sprites came out 5.2-6.4 heads, short and big-headed
+  next to the ~7-head soldier sets, and Ellis noticed.
+
+**Facing v3 from Ep 3 on (Dec 1):** standing turnarounds at 9 bearings (22.5-degree steps, mirrored to 16 directions), walks
+at 5 bearings, poses at the bearings each shot needs, a crossfade between facings. See `ep3/scenes/FACINGS_V3.md`.
+
+**Walk method from Ep 3 on (Nov 29, approved by Ellis):** Flow will not reliably alternate legs in profile or 3/4 no
+matter how it is prompted (it draws the near leg forward), so legs are fixed in post:
+1. Attach the concept sheet and ONE pose guide from `flow_templates/pose_guides/` (`PG_<view>_a.png`; README has the
+   paste-ready prompt). Guides keep poses and angles consistent.
+2. In the prompt, ask for the **near leg and near arm in the normal tones (with any detail like laces) and the far leg
+   and far arm in a clearly darker shadow tone with no detail**. Without that, the swap has nothing to work with (us_c9's
+   arms were one skin tone, so only its legs swap).
+3. Cut with `ep3/tools/cut_cards_ep3.py`; it runs `leg_swap.py`, which repaints near/far to make the opposite-leg frames.
+   Front and back walks get the opposite leg by mirroring.
+4. Check with `ep3/tools/sprite_tester.py <set>`: cycle loops, a 360° walk-around with the real facing picker, a coverage
+   sheet. Nothing goes into a scene until its cycles alternate.
+Also: say "flat #00FF00, NOT cream/grey" (Flow copies the concept's background) and "draw no boxes or lines" (it copies
+the template's outlines); pull originals from the page with `=s0` image URLs; Flow's Download menu offers 2K upscaling.
 
 **Walks must be "SIX frames of ONE complete walk cycle"** so the legs alternate; a 3-frame half stride reads as one foot
 always behind. Check contact sheets by eye for off-angle frames.

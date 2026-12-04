@@ -1,0 +1,151 @@
+== ch01_the_bell
+  paragraph 1/1: 35.4s
+ch01_the_bell.wav: -23.3 LUFS / -3.6 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +5.3 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch01_the_bell.wav (36.7s, 109 words)
+ch01_the_bell: 0.6s of silence at 21.15s, before 'The bell is'; duration now 37.33s
+ch01_the_bell: 0.6 s before 'The bell is'
+ch01_the_bell: last word ends 36.22s, decay to 36.25s; fade 36.25-36.39s; 37.33s -> 36.39s
+== ch02_the_question
+  paragraph 1/1: 38.8s
+ch02_the_question.wav: -23.0 LUFS / -0.4 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +5.0 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch02_the_question.wav (40.1s, 115 words)
+ch02_the_question: 0.6s of silence at 7.53s, before 'The people have'; duration now 40.66s
+ch02_the_question: 0.6 s before 'The people have'
+ch02_the_question: last word ends 39.64s, decay to 39.64s; fade 39.64-39.78s; 40.66s -> 39.78s
+== ch03_the_ally
+  paragraph 1/1: 101.9s
+ch03_the_ally.wav: -23.1 LUFS / -2.0 dBTP  ->  -18.2 LUFS / -1.0 dBTP  (gain +5.1 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch03_the_ally.wav (103.2s, 290 words)
+ch03_the_ally: last word ends 102.12s, decay to 102.12s; fade 102.12-102.26s; 103.18s -> 102.26s
+== ch04_stepping_stones
+  paragraph 1/1: 57.8s
+ch04_stepping_stones.wav: -22.8 LUFS / -1.1 dBTP  ->  -18.2 LUFS / -0.9 dBTP  (gain +4.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch04_stepping_stones.wav (59.1s, 164 words)
+ch04_stepping_stones: 0.6s of silence at 56.42s, before 'Hay announced that'; duration now 59.68s
+ch04_stepping_stones: 0.6 s before 'Hay announced that'
+ch04_stepping_stones: last word ends 58.64s, decay to 58.64s; fade 58.64-58.78s; 59.68s -> 58.78s
+== ch05_keep_them
+  paragraph 1/1: 40.4s
+ch05_keep_them.wav: -22.8 LUFS / -1.3 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch05_keep_them.wav (41.7s, 110 words)
+ch05_keep_them: last word ends 40.58s, decay to 40.58s; fade 40.58-40.72s; 41.67s -> 40.72s
+== ch06_the_anti_imperialists
+  paragraph 1/1: 94.1s
+ch06_the_anti_imperialists.wav: -22.5 LUFS / -0.8 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch06_the_anti_imperialists.wav (95.4s, 248 words)
+ch06_the_anti_imperialists: 0.6s of silence at 91.44s, before 'The Senate voted'; duration now 96.01s
+ch06_the_anti_imperialists: 0.6 s before 'The Senate voted'
+ch06_the_anti_imperialists: last word ends 94.94s, decay to 94.94s; fade 94.94-95.08s; 96.01s -> 95.08s
+== ch07_the_first_shot
+  paragraph 1/1: 30.8s
+ch07_the_first_shot.wav: -22.5 LUFS / -2.8 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch07_the_first_shot.wav (32.1s, 89 words)
+ch07_the_first_shot: 0.6s of silence at 8.01s, before 'That was one'; duration now 32.73s
+ch07_the_first_shot: 0.6 s before 'That was one'
+ch07_the_first_shot: last word ends 31.62s, decay to 31.64s; fade 31.64-31.78s; 32.73s -> 31.78s
+== ch08_the_war_nobody_named
+  paragraph 1/1: 80.2s
+ch08_the_war_nobody_named.wav: -22.9 LUFS / -1.4 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.9 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch08_the_war_nobody_named.wav (81.5s, 216 words)
+ch08_the_war_nobody_named: 0.6s of silence at 28.70s, before 'By the end'; duration now 82.15s
+ch08_the_war_nobody_named: 0.6s of silence at 57.25s, before 'Some soldiers also'; duration now 82.75s
+ch08_the_war_nobody_named: 0.6s of silence at 70.18s, before "The Army's official"; duration now 83.35s
+ch08_the_war_nobody_named: 0.6 s before 'By the end'
+ch08_the_war_nobody_named: 0.6 s before 'Some soldiers also'
+ch08_the_war_nobody_named: 0.6 s before "The Army's official"
+ch08_the_war_nobody_named: last word ends 82.32s, decay to 82.32s; fade 82.32-82.46s; 83.35s -> 82.46s
+== ch09_the_siege
+  paragraph 1/1: 87.7s
+ch09_the_siege.wav: -22.6 LUFS / -1.7 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.6 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch09_the_siege.wav (89.0s, 235 words)
+ch09_the_siege: 0.6s of silence at 82.79s, before 'The Philippines was'; duration now 89.62s
+ch09_the_siege: 0.6 s before 'The Philippines was'
+ch09_the_siege: last word ends 88.58s, decay to 88.58s; fade 88.58-88.72s; 89.62s -> 88.72s
+== ch10_back_to_balangiga
+  paragraph 1/1: 69.6s
+ch10_back_to_balangiga.wav: -23.7 LUFS / -1.6 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +5.7 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch10_back_to_balangiga.wav (70.9s, 193 words)
+ch10_back_to_balangiga: 0.6s of silence at 13.16s, before 'Plenty of Filipinos'; duration now 71.49s
+ch10_back_to_balangiga: 0.6s of silence at 52.21s, before 'This is where'; duration now 72.09s
+ch10_back_to_balangiga: 0.6 s before 'Plenty of Filipinos'
+ch10_back_to_balangiga: 0.6 s before 'This is where'
+ch10_back_to_balangiga: last word ends 71.04s, decay to 71.05s; fade 71.05-71.19s; 72.09s -> 71.19s
+== ch11_the_howling_wilderness
+  paragraph 1/1: 73.2s
+ch11_the_howling_wilderness.wav: -23.2 LUFS / -2.3 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +5.2 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch11_the_howling_wilderness.wav (74.5s, 202 words)
+ch11_the_howling_wilderness: 0.6s of silence at 13.08s, before 'General Smith also'; duration now 75.08s
+ch11_the_howling_wilderness: 0.6s of silence at 37.01s, before 'Inside the zones,'; duration now 75.68s
+ch11_the_howling_wilderness: 0.6s of silence at 54.30s, before 'In 1898, the'; duration now 76.28s
+ch11_the_howling_wilderness: 0.6 s before 'General Smith also'
+ch11_the_howling_wilderness: 0.6 s before 'Inside the zones,'
+ch11_the_howling_wilderness: 0.6 s before 'In 1898, the'
+ch11_the_howling_wilderness: last word ends 75.16s, decay to 75.19s; fade 75.19-75.33s; 76.28s -> 75.33s
+== ch12_he_has_we_have
+  paragraph 1/1: 37.0s
+ch12_he_has_we_have.wav: -22.0 LUFS / -1.9 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +4.0 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch12_he_has_we_have.wav (38.3s, 105 words)
+ch12_he_has_we_have: 0.6s of silence at 34.15s, before 'In the Philippines,'; duration now 38.91s
+ch12_he_has_we_have: 0.6 s before 'In the Philippines,'
+ch12_he_has_we_have: last word ends 37.78s, decay to 37.80s; fade 37.80-37.94s; 38.91s -> 37.94s
+== ch13_over
+  paragraph 1/1: 14.8s
+ch13_over.wav: -21.8 LUFS / -3.2 dBTP  ->  -18.0 LUFS / -1.0 dBTP  (gain +3.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch13_over.wav (16.1s, 35 words)
+ch13_over: last word ends 15.08s, decay to 15.08s; fade 15.08-15.22s; 16.14s -> 15.22s
+== ch14_the_bells
+  paragraph 1/1: 46.6s
+ch14_the_bells.wav: -22.6 LUFS / -2.0 dBTP  ->  -18.0 LUFS / -0.9 dBTP  (gain +4.6 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch14_the_bells.wav (47.9s, 128 words)
+ch14_the_bells: 0.6s of silence at 18.74s, before '"Be convinced, the'; duration now 48.52s
+ch14_the_bells: 0.6s of silence at 23.16s, before 'The bells of'; duration now 49.12s
+ch14_the_bells: 0.6 s before '"Be convinced, the'
+ch14_the_bells: 0.6 s before 'The bells of'
+ch14_the_bells: last word ends 48.02s, decay to 48.02s; fade 48.02-48.16s; 49.12s -> 48.16s
+== ch15_back_to_the_question
+  paragraph 1/1: 85.7s
+ch15_back_to_the_question.wav: -22.7 LUFS / -2.1 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +4.7 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch15_back_to_the_question.wav (87.0s, 249 words)
+ch15_back_to_the_question: 0.6s of silence at 35.02s, before 'So was it'; duration now 87.60s
+ch15_back_to_the_question: 0.6s of silence at 43.98s, before 'They lost. Every'; duration now 88.20s
+ch15_back_to_the_question: 0.6 s before 'So was it'
+ch15_back_to_the_question: 0.6 s before 'They lost. Every'
+ch15_back_to_the_question: last word ends 87.16s, decay to 87.16s; fade 87.16-87.30s; 88.20s -> 87.30s
+== ch16_end_screen
+  paragraph 1/1: 8.2s
+ch16_end_screen.wav: -21.8 LUFS / -2.6 dBTP  ->  -18.2 LUFS / -0.9 dBTP  (gain +3.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch16_end_screen.wav (9.5s, 26 words)
+ch16_end_screen: last word ends 8.42s, decay to 8.42s; fade 8.42-8.56s; 9.46s -> 8.56s
+== sub_mid
+  paragraph 1/1: 4.9s
+sub_mid.wav: -22.0 LUFS / -3.1 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +4.0 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\sub_mid.wav (6.2s, 14 words)
+sub_mid: last word ends 5.22s, decay to 5.22s; fade 5.22-5.36s; 6.23s -> 5.36s
+== ch03_the_ally
+  paragraph 1/1: 101.5s
+ch03_the_ally.wav: -23.1 LUFS / -2.6 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +5.1 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch03_the_ally.wav (102.8s, 290 words)
+ch03_the_ally: last word ends 101.74s, decay to 101.74s; fade 101.74-101.88s; 102.84s -> 101.88s
+== ch12_he_has_we_have
+  paragraph 1/1: 37.3s
+ch12_he_has_we_have.wav: -22.5 LUFS / -1.8 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch12_he_has_we_have.wav (38.6s, 105 words)
+ch12_he_has_we_have: 0.6s of silence at 34.41s, before 'In the Philippines,'; duration now 39.17s
+ch12_he_has_we_have: 0.6 s before 'In the Philippines,'
+ch12_he_has_we_have: last word ends 38.04s, decay to 38.06s; fade 38.06-38.20s; 39.17s -> 38.20s
+== ch15_back_to_the_question
+  paragraph 1/1: 87.1s
+ch15_back_to_the_question.wav: -22.8 LUFS / -2.3 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch15_back_to_the_question.wav (88.4s, 249 words)
+ch15_back_to_the_question: 0.6s of silence at 35.71s, before 'So was it'; duration now 88.99s
+ch15_back_to_the_question: 0.6s of silence at 44.91s, before 'They lost. Every'; duration now 89.59s
+ch15_back_to_the_question: 0.6 s before 'So was it'
+ch15_back_to_the_question: 0.6 s before 'They lost. Every'
+ch15_back_to_the_question: last word ends 88.50s, decay to 88.50s; fade 88.50-88.64s; 89.59s -> 88.64s
+== ch12_he_has_we_have
+  paragraph 1/1: 37.1s
+ch12_he_has_we_have.wav: -22.5 LUFS / -1.7 dBTP  ->  -18.1 LUFS / -1.0 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep3\tools\..\public\audio\ch12_he_has_we_have.wav (38.4s, 105 words)
+ch12_he_has_we_have: 0.6s of silence at 34.23s, before 'In the Philippines,'; duration now 38.96s
+ch12_he_has_we_have: 0.6 s before 'In the Philippines,'
+ch12_he_has_we_have: last word ends 37.84s, decay to 37.85s; fade 37.85-37.99s; 38.96s -> 37.99s

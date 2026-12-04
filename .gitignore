@@ -15,6 +15,13 @@ projects/American_Imperialism/ep2/build/
 # Ep 2 ambience library: the generated .wav/.mp3 stay on disk (tools/sfx_gen.py remakes them); SFX_MANIFEST.md is versioned
 projects/American_Imperialism/ep2/sfx/*.wav
 projects/American_Imperialism/ep2/sfx/raw/
+projects/American_Imperialism/ep3/sfx/*.wav
+projects/American_Imperialism/ep3/sfx/raw/
+projects/American_Imperialism/ep3/sfx/lev/
 # Ep 2 narration: the ElevenLabs request cache and superseded takes stay on disk
 projects/American_Imperialism/ep2/public/audio/cache/
 projects/American_Imperialism/ep2/public/audio/old/
+# Ep 3: built 2D pieces stay on disk (rebuilt by the tools); narration request cache and superseded takes stay on disk
+projects/American_Imperialism/ep3/build/
+projects/American_Imperialism/ep3/public/audio/cache/
+projects/American_Imperialism/ep3/public/audio/old/

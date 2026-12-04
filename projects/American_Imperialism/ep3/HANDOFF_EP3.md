@@ -60,7 +60,7 @@ the checklist), then `../ep2/HANDOFF_EP2.md` for how Ep 2 was laid out. The Ep 2
     in three times, so ask for enough Suno cues (and longer ones) up front.
 
 ## Standing rules (also in memory)
-- Renders go only to `D:\15minhistory_renders\...`; never in git.
+- Renders go only to `C:\15minhistory_renders\...` (since Nov 30: the D: SSD is corrupted, don't write there); never in git.
 - Subagents run on Opus, effort medium; they chain their renders and wake only when a batch is done.
 - One Blender process at a time. Flow: one output per request (x1).
 - Map terrain is sculpted by hand, never from real elevation data.

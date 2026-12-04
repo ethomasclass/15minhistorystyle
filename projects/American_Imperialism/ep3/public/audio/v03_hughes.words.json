@@ -1,0 +1,33 @@
+{
+ "voice": "TTyZrDYo6LQowrH8mixJ",
+ "duration": 2.8,
+ "words": [
+  {
+   "w": "Those",
+   "s": 0.22,
+   "e": 0.48
+  },
+  {
+   "w": "people",
+   "s": 0.52,
+   "e": 0.76
+  },
+  {
+   "w": "are",
+   "s": 0.82,
+   "e": 0.94
+  },
+  {
+   "w": "not",
+   "s": 1.0,
+   "e": 1.22
+  },
+  {
+   "w": "civilized.",
+   "s": 1.28,
+   "e": 1.94
+  }
+ ],
+ "pauses": [],
+ "source": "takes_v3/hughes_ortman_v03_a.wav"
+}

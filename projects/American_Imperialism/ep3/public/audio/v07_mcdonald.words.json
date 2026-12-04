@@ -1,0 +1,28 @@
+{
+ "voice": "T5cu6IU92Krx4mh43osx",
+ "duration": 3.84,
+ "words": [
+  {
+   "w": "I",
+   "s": 0.24,
+   "e": 0.54
+  },
+  {
+   "w": "did.",
+   "s": 1.3,
+   "e": 1.6
+  },
+  {
+   "w": "Yes,",
+   "s": 2.24,
+   "e": 2.42
+  },
+  {
+   "w": "sir.",
+   "s": 2.46,
+   "e": 2.62
+  }
+ ],
+ "pauses": [],
+ "source": "takes_v1/v07_mcdonald.wav"
+}

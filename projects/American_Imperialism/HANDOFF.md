@@ -1,7 +1,7 @@
 # HANDOFF: American Imperialism Video Series
 
 > **Before starting Ep 2 (or any new episode), read [LESSONS_EP1.md](LESSONS_EP1.md)**: everything learned building Ep 1, with an Ep 2 checklist (section 10) and open items (section 11).
-> **Renders are not in git.** Finished videos and previews live on the USB SSD at `D:\15minhistory_renders` (same folder paths as the repo).
+> **Renders are not in git.** Finished videos and previews live at `C:\15minhistory_renders` (same folder paths as the repo) since Nov 30, 2026. The USB SSD `D:\15minhistory_renders` has a corrupted file system (22 mp4s scrambled) and isn't used until it's repaired.
 
 Handoff from a planning chat with Ellis Thomas to a Claude Code session. The goal of the code session is to develop the four episodes: research, outlines, scripts, shot lists and on-screen text.
 

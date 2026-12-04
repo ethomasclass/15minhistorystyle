@@ -407,3 +407,70 @@ It is also the essay's own words put in the mouth of "the Person Sitting in Dark
   the 9th Infantry fought in China in 1900 and lost most of Company C at Balangiga in 1901; Wu Tingfang's "door is slammed" article
   ran in the same month as Hay's July 1900 circular; the 1902 exclusion law applied to the Philippines; the Philippine declaration
   of independence was proclaimed "under the protection of" the United States, with an American officer signing it.
+
+---
+
+## Part 2 (Nov 29, 2026): the v2 outline's new items
+
+Three research passes for `CONTENT_OUTLINE.md` (v2). Full entries, quotes, page numbers and saved texts are in
+`research_v2/`: **`FACTS_testimony.md`** (T1-T21: the Lodge hearings, soldiers' letters, the dead, Batangas, Waller),
+**`FACTS_league.md`** (L1-L20: the League, each motive, Bryan, Beveridge, Twain) and **`FACTS_bells_kawit.md`** (B1-B12:
+Balangiga, 2018, Kawit, 1946/1962, the Liberty Bell, Falmouth, Bud Dajo, the indemnity). About 41 new source texts are in
+`research/sources/ep3_*.txt`.
+
+**Changes to Part 1:**
+- **Item 32 CORRECTED.** The bells were not rehung in the tower in December 2018. On Dec 15, 2018 the smallest bell was rung
+  by rope at an outdoor ceremony in Balangiga ("the first time ... in 117 years", NPR); on Dec 16 one bell was rung before
+  the dawn Mass, with all three in front of the altar (B5).
+- **Item 38 RESOLVED.** Boxer Protocol (Sept 7, 1901), Art. VI: 450 million Haikwan taels; the U.S. bond was $24,440,778.81 (B11).
+- **Item 24 refined.** Saturday, about 6:30 a.m.; "a church bell rang" (survivors say "a bell or bells"; probably the smallest).
+  The coffins story is unconfirmed: don't stage it. Toll: 48 of 74 killed (Cubbison) (B3).
+- **Item 10 refined.** Bautista, not Aguinaldo, held up the flag, at a window (the balcony dates from 1919-21). L. M. Johnson
+  was the only foreigner: a hotel keeper and cinematograph showman from Shanghai with a doubtful colonel's title, no U.S.
+  government role. Dewey was invited and didn't come (B6).
+- **Item 27 lead.** The *Journal* cartoon was reprinted in *The Literary Digest*, May 17, 1902, p. 667, from the *New York
+  Evening Journal*, May 5, 1902 (T, leads).
+
+**Script traps found:**
+- Bell's Batangas orders set "plainly marked limits" with passes, not fences: no stockade or gate in Batangas (T18). Property
+  outside was confiscated or destroyed; able-bodied men outside without passes were arrested, "or shot if he runs away" (T12).
+  Stockades are Samar only (D2).
+- Hughes said "**Those** people are not civilized" (hearing text), not "These" (T3).
+- The soldiers' song is "Civilize **him** with a Krag", first printed 1912 (T14).
+- Carnegie's $20 million offer: no primary source; drop it or say "the story goes" (L8). "Fruits of empire": no period source (L19).
+- Norfolk was burned mostly by Patriot troops; use Falmouth for the Declaration's "burnt our towns" (B9).
+- The Liberty Bell was one of about 18 bells hidden; "melt into cannon" is the traditional reason, not the documented one; the
+  name came from abolitionists in 1835 (B8).
+- 1962 was a proclamation (No. 28); the law moving Independence Day is Republic Act 4166, 1964 (B7).
+- Several 1899 soldiers' letters contain racial slurs; none of those lines is voiced (T13).
+
+**Still unresolved:** Lodge hearings part 2 (Riley's and Pvt. Smith's sworn words are quoted as the 1902 pamphlet printed
+them); the newspaper and date of each 1899 letter; Glenn May's Batangas figures (from a summary of his work); what Aguinaldo
+wore at Kawit; the oldest bell's date (1853 or 1863); the Bud Dajo photograph's NARA ID; the exact "LEV. XXV. v X." spelling.
+
+---
+
+## Part 3 (Nov 30, 2026): Ellis's script notes, ch 3 and ch 9
+
+Ellis: "the staged battle needs explanation. More on Aguinaldo up front. More on why boxers were mad and why other countries
+sent soldiers (economics)." Quick web pass; the script's VERIFY items 32-42 list what still needs a primary or scholarly source.
+
+- **Aguinaldo, early:** born March 22, 1869, Cavite el Viejo (Kawit); at 25 the town's first *gobernadorcillo capitan
+  municipal* (mayor); recruited into the Katipunan on March 7, 1895 (name: Magdalo); led the Kawit rising of Aug 31, 1896;
+  Binakayan-Dalahican, Nov 1896; elected president at Tejeros on March 22, 1897; Bonifacio executed May 10, 1897; Biak-na-Bato,
+  Dec 14-15, 1897 (800,000 pesos promised, 400,000 deposited in Hong Kong; exile from Dec 23). Source: Wikipedia, "Emilio
+  Aguinaldo" (read in part); LoC *World of 1898* (FACTS 9).
+- **The mock battle, Aug 13, 1898:** Governor-General Fermín Jáudenes wanted to surrender to the Americans, fearing Filipino
+  "vengeance and looting"; the offer went to Dewey through the Belgian consul, Édouard André; terms set Aug 10; the shelling
+  limited to Fort San Antonio Abad; the peace protocol was signed Aug 12, and Dewey and Merritt learned of it Aug 16. Casualty
+  figures conflict, so the script gives none. Sources: Wikipedia, "Battle of Manila (1898)"; Inquirer and Manila Bulletin
+  columns; NHHC (FACTS 11).
+- **Boxers, why:** foreign concessions with extraterritoriality ("subject to foreign rather than Qing law"), missionary bases,
+  resentment of converts; the 1898 Yellow River flood; rising in Shandong and Hebei in 1899; Cixi sided with them and declared
+  war on June 21, 1900 (Ohio State *Origins*, https://origins.osu.edu/read/boxer-rebellion). "growing economic hardship,
+  compounded by decades of humiliating trade and political concessions" (National Army Museum,
+  https://nam.ac.uk/explore/boxer-rebellion). Boxers destroyed churches and railroad stations (History.com).
+- **Why the powers sent troops:** to relieve the legations, and the powers were "protective of their various spheres of
+  influence and trading privileges"; some used the campaign to secure "their own concessions" (history.state.gov, "Hay and
+  China", https://history.state.gov/milestones/1899-1913/hay-and-china). Hay's circular of July 3, 1900 asked for China's
+  "territorial and administrative integrity" and equal trade.
