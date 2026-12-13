@@ -1,0 +1,19 @@
+PARTIAL - Dec 4 2026, stopped at the 22:00 UTC hard stop.
+Duotone portrait cutouts (RGBA, keyed from Flow on #00FF00). All are from 1K Flow raws (1376x768); 2K re-downloads pending.
+
+Done (ep4/img/portraits/):
+roosevelt_duo.png
+wilson_duo.png
+taft_duo.png
+peralte_duo.png
+butler_young_duo.png   (moderate likeness - check)
+butler_old_duo.png
+bunau_varilla_duo.png
+platt_duo.png
+huerta_duo.png
+
+Raws: ep4/img/portraits/raw/<name>_duo_raw_1k.jpg
+Contact sheet: ep4/img/portraits/portraits_contact.jpg
+Key tool: ep4/tools/key_duo.py <raw> <out.png>
+
+NOT YET MADE: zelaya, villa, monroe, dartiguenave, hay (optional). Refs ready in ep4/img/portrait_refs/ and already uploaded to Flow EP4 as pr_<name>_*.jpg.

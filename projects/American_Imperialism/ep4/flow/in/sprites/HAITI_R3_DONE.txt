@@ -1,0 +1,35 @@
+Haiti round 3 done (Dec 4 2026). New files (2752x1536 JPG on #00FF00, not cut):
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_C_T1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_C_T2.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_C_T3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_C_P6.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_C_P1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_C_P7.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_C_P3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_D_T1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_D_T2.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_D_T3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_D_P6.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_D_P1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_D_P7.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_D_P3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_E_T1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_E_T2.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_E_T3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_E_P6.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_E_P1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_E_P7.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_E_P3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_B_P6.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_B_P1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\sprite_ep4_haiti_lawmaker_B_P3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\concept_ep4_haiti_lawmaker_C.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\concept_ep4_haiti_lawmaker_D.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_haiti_lawmaker\concept_ep4_haiti_lawmaker_E.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_inserts_r3\insert_ep4_hand_decree.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_inserts_r3\insert_ep4_hand_grip_empty.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_inserts_r3\insert_ep4_pen_writing.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\haiti_contact_r3.jpg
+
+Codes: T1/T2/T3 standing bearings; P6 seated 3/4-back/profile/back; P1 seated 0/45/90; P7 seated from behind, head turned back; P3 rising (0/45/90).
+Note: T1 left figures are ~20 deg, not 0 (swap method kept heads ~6-6.5). Details in ep4/flow/FLOW_LOG.md.

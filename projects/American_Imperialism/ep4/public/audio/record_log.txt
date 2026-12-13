@@ -1,0 +1,117 @@
+== ch01_the_order
+  paragraph 1/1: 22.7s
+ch01_the_order.wav: -22.5 LUFS / -0.8 dBTP  ->  -18.0 LUFS / -0.9 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch01_the_order.wav (24.0s, 74 words)
+ch01_the_order: last word ends 22.98s, decay to 22.98s; fade 22.98-23.12s; 23.99s -> 23.12s
+== ch02_the_question
+  paragraph 1/1: 42.5s
+ch02_the_question.wav: -22.7 LUFS / -1.2 dBTP  ->  -18.2 LUFS / -0.9 dBTP  (gain +4.7 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch02_the_question.wav (43.8s, 131 words)
+ch02_the_question: 0.6s of silence at 6.62s, before 'The people have'; duration now 44.43s
+ch02_the_question: 0.6 s before 'The people have'
+ch02_the_question: last word ends 43.30s, decay to 43.33s; fade 43.33-43.47s; 44.43s -> 43.47s
+== ch03_the_promise_rewritten
+  paragraph 1/1: 58.6s
+ch03_the_promise_rewritten.wav: -22.8 LUFS / -0.4 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch03_the_promise_rewritten.wav (59.9s, 182 words)
+ch03_the_promise_rewritten: last word ends 58.84s, decay to 58.84s; fade 58.84-58.98s; 59.89s -> 58.98s
+== ch04_big_stick
+  paragraph 1/1: 105.3s
+ch04_big_stick.wav: -22.5 LUFS / -2.4 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch04_big_stick.wav (106.6s, 326 words)
+ch04_big_stick: 0.6s of silence at 16.97s, before 'Translation: be polite,'; duration now 107.23s
+ch04_big_stick: 0.6s of silence at 74.76s, before "Panama's signature came"; duration now 107.83s
+ch04_big_stick: 0.6 s before 'Translation: be polite,'
+ch04_big_stick: 0.6 s before "Panama's signature came"
+ch04_big_stick: last word ends 106.84s, decay to 106.84s; fade 106.84-106.98s; 107.83s -> 106.98s
+== ch05_the_ditch
+  paragraph 1/1: 72.5s
+ch05_the_ditch.wav: -22.8 LUFS / -1.7 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.8 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch05_the_ditch.wav (73.8s, 222 words)
+ch05_the_ditch: 0.6s of silence at 47.71s, before 'About fifty-six hundred'; duration now 74.36s
+ch05_the_ditch: 0.6 s before 'About fifty-six hundred'
+ch05_the_ditch: last word ends 73.28s, decay to 73.29s; fade 73.29-73.43s; 74.36s -> 73.43s
+== ch06_the_police
+  paragraph 1/1: 77.0s
+ch06_the_police.wav: -22.3 LUFS / -1.1 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.3 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch06_the_police.wav (78.3s, 230 words)
+ch06_the_police: 0.6s of silence at 34.42s, before 'Now it also'; duration now 78.88s
+ch06_the_police: 0.6s of silence at 46.06s, before "Roosevelt didn't. Instead,"; duration now 79.48s
+ch06_the_police: 0.6s of silence at 74.53s, before 'There was still'; duration now 80.08s
+ch06_the_police: 0.6 s before 'Now it also'
+ch06_the_police: 0.6 s before "Roosevelt didn't. Instead,"
+ch06_the_police: 0.6 s before 'There was still'
+ch06_the_police: last word ends 78.98s, decay to 79.01s; fade 79.01-79.15s; 80.08s -> 79.15s
+== ch07_dollars
+  paragraph 1/1: 56.7s
+ch07_dollars.wav: -22.1 LUFS / -1.7 dBTP  ->  -18.2 LUFS / -1.0 dBTP  (gain +4.1 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch07_dollars.wav (58.0s, 170 words)
+ch07_dollars: last word ends 56.94s, decay to 56.94s; fade 56.94-57.08s; 57.96s -> 57.08s
+== ch08_morals
+  paragraph 1/1: 91.6s
+ch08_morals.wav: -23.1 LUFS / -1.3 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +5.1 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch08_morals.wav (92.9s, 269 words)
+ch08_morals: 0.6s of silence at 16.22s, before 'Translation: no more'; duration now 93.55s
+ch08_morals: 0.6s of silence at 70.64s, before 'They never caught'; duration now 94.15s
+ch08_morals: 0.6 s before 'Translation: no more'
+ch08_morals: 0.6 s before 'They never caught'
+ch08_morals: last word ends 93.04s, decay to 93.07s; fade 93.07-93.21s; 94.15s -> 93.21s
+== ch09_haiti
+  paragraph 1/1: 36.7s
+ch09_haiti.wav: -22.5 LUFS / -1.3 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.5 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch09_haiti.wav (38.0s, 108 words)
+ch09_haiti: last word ends 36.88s, decay to 36.90s; fade 36.90-37.04s; 37.99s -> 37.04s
+== ch10_he_has_we_have
+  paragraph 1/1: 48.0s
+ch10_he_has_we_have.wav: -23.2 LUFS / -3.6 dBTP  ->  -18.0 LUFS / -0.9 dBTP  (gain +5.2 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch10_he_has_we_have.wav (49.3s, 147 words)
+ch10_he_has_we_have: 0.6s of silence at 45.66s, before 'In Haiti, Americans'; duration now 49.94s
+ch10_he_has_we_have: 0.6 s before 'In Haiti, Americans'
+ch10_he_has_we_have: last word ends 48.84s, decay to 48.87s; fade 48.87-49.01s; 49.94s -> 49.01s
+== ch11_peralte
+  paragraph 1/1: 40.9s
+ch11_peralte.wav: -23.2 LUFS / -2.9 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +5.2 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch11_peralte.wav (42.2s, 133 words)
+ch11_peralte: 0.6s of silence at 23.67s, before 'In the fall'; duration now 42.76s
+ch11_peralte: 0.6 s before 'In the fall'
+ch11_peralte: last word ends 41.68s, decay to 41.68s; fade 41.68-41.82s; 42.76s -> 41.82s
+== ch12_back_to_the_question
+  paragraph 1/1: 88.5s
+ch12_back_to_the_question.wav: -22.3 LUFS / -2.3 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.3 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch12_back_to_the_question.wav (89.8s, 251 words)
+ch12_back_to_the_question: 0.6s of silence at 37.50s, before 'A racketeer is'; duration now 90.36s
+ch12_back_to_the_question: 0.6s of silence at 43.98s, before 'In the Caribbean,'; duration now 90.96s
+ch12_back_to_the_question: 0.6s of silence at 88.12s, before "Wilson meant Germany's"; duration now 91.56s
+ch12_back_to_the_question: 0.6 s before 'A racketeer is'
+ch12_back_to_the_question: 0.6 s before 'In the Caribbean,'
+ch12_back_to_the_question: 0.6 s before "Wilson meant Germany's"
+ch12_back_to_the_question: last word ends 90.50s, decay to 90.52s; fade 90.52-90.66s; 91.56s -> 90.66s
+== ch13_end_screen
+  paragraph 1/1: 6.2s
+ch13_end_screen.wav: -21.4 LUFS / -2.4 dBTP  ->  -18.2 LUFS / -0.9 dBTP  (gain +3.4 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch13_end_screen.wav (7.5s, 25 words)
+ch13_end_screen: last word ends 6.52s, decay to 6.52s; fade 6.52-6.66s; 7.53s -> 6.66s
+== sub_mid
+  paragraph 1/1: 5.4s
+sub_mid.wav: -21.7 LUFS / -1.1 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +3.7 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\sub_mid.wav (6.7s, 14 words)
+sub_mid: last word ends 5.56s, decay to 5.61s; fade 5.61-5.75s; 6.69s -> 5.75s
+exit 0
+== ch11_peralte
+  paragraph 1/1: 40.9s
+ch11_peralte.wav: -23.6 LUFS / -3.4 dBTP  ->  -18.0 LUFS / -1.0 dBTP  (gain +5.6 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch11_peralte.wav (42.2s, 133 words)
+ch11_peralte: 0.6s of silence at 23.70s, before 'In the fall'; duration now 42.78s
+ch11_peralte: 0.6 s before 'In the fall'
+ch11_peralte: last word ends 41.72s, decay to 41.72s; fade 41.72-41.86s; 42.78s -> 41.86s
+== ch12_back_to_the_question
+  paragraph 1/1: 85.3s
+ch12_back_to_the_question.wav: -22.6 LUFS / -2.1 dBTP  ->  -18.1 LUFS / -0.9 dBTP  (gain +4.6 dB)
+wrote C:\15minhistorystyle\projects\American_Imperialism\ep4\tools\..\public\audio\ch12_back_to_the_question.wav (86.6s, 251 words)
+ch12_back_to_the_question: 0.6s of silence at 37.29s, before 'A racketeer is'; duration now 87.24s
+ch12_back_to_the_question: 0.6s of silence at 43.67s, before 'In the Caribbean,'; duration now 87.84s
+ch12_back_to_the_question: 0.6s of silence at 85.01s, before "Wilson meant Germany's"; duration now 88.44s
+ch12_back_to_the_question: 0.6 s before 'A racketeer is'
+ch12_back_to_the_question: 0.6 s before 'In the Caribbean,'
+ch12_back_to_the_question: 0.6 s before "Wilson meant Germany's"
+ch12_back_to_the_question: last word ends 87.34s, decay to 87.38s; fade 87.38-87.52s; 88.44s -> 87.52s

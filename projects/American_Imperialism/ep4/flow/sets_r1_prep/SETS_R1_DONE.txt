@@ -1,0 +1,7 @@
+SETS R1 DONE (Dec 7)
+Must 1-3: done.
+Should 4-14: done.
+Nice: mt_up, nica and vera done; look_P4 dropped after two failed tries.
+2K re-downloads of the Dec 4 canal_worker2 cells: done. The duotone portraits were skipped (the halftone portraits supersede them).
+Contact sheet: ep4/flow/in/sprites/sets_r1_contact.jpg
+Weak items: see the FLOW_LOG.md section "Dec 7 (resumed)".

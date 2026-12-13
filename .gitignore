@@ -25,3 +25,11 @@ projects/American_Imperialism/ep2/public/audio/old/
 projects/American_Imperialism/ep3/build/
 projects/American_Imperialism/ep3/public/audio/cache/
 projects/American_Imperialism/ep3/public/audio/old/
+# Ep 4: build outputs and generated sounds stay on disk; the build notes (*.md) are versioned
+projects/American_Imperialism/ep4/build/*
+!projects/American_Imperialism/ep4/build/*.md
+projects/American_Imperialism/ep4/sfx/*.wav
+projects/American_Imperialism/ep4/sfx/raw/
+projects/American_Imperialism/ep4/sfx/lev/
+projects/American_Imperialism/ep4/public/audio/cache/
+projects/American_Imperialism/ep4/public/audio/old/

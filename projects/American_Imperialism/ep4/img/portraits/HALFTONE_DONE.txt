@@ -1,0 +1,20 @@
+DONE - Dec 7 2026. Halftone portrait cutouts (Ep 3 method, real archival photos), tool ep4/tools/pv4_cut.py.
+
+RGBA PNGs, 1100 px wide, cream newsprint border cut in straight facets, straight bottom cut:
+roosevelt_ht.png     archival/ch02_theodore_roosevelt_pach_1904.jpg
+taft_ht.png          archival/ch02_william_howard_taft_1909.jpg
+wilson_ht.png        archival/ch02_woodrow_wilson_pach_1912.jpg
+platt_ht.png         archival/ch03_orville_platt_1902.jpg
+bunau_varilla_ht.png archival/ch04_bunau_varilla_minister_of_panama_1903.jpg
+hay_ht.png           ep3/img/archival/ch03_john_hay_c1902.jpg (Ep 3's trace)
+monroe_ht.png        portrait_refs/monroe/monroe_ref02.jpg (LoC, after a painting)
+zelaya_ht.png        portrait_refs/zelaya/zelaya_ref01.jpg (LoC engraving, 1895)
+butler_young_ht.png  portrait_refs/butler_young/butler_young_ref01.jpg (c. 1898)
+butler_old_ht.png    archival/ch10_smedley_butler_brigadier_general_1927.jpg
+villa_ht.png         portrait_refs/villa/villa_ref03.jpg (Bain, 1915)
+huerta_ht.png        archival/ch07_victoriano_huerta_1913.jpg
+dartiguenave_ht.png  archival/ch08_president_dartiguenave_haiti_c1915.jpg
+peralte_ht.png       archival/ch09_charlemagne_peralte_portrait.jpg
+
+ex_style4.portrait(name) and qcard4.find_portrait now return <name>_ht.png. The Flow duotones (<name>_duo.png) stay on
+disk, unused (thumbnail option). Contact sheet: portraits_ht_contact.jpg. Credits: pv4_cut.PORTRAITS[name]['credit'].

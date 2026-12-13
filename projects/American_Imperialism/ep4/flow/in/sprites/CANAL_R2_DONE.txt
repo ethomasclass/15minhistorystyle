@@ -1,0 +1,18 @@
+Canal round 2 done (Dec 4). New files:
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\canal_worker2_contact.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\concept_ep4_canal_worker2_B.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\concept_ep4_canal_worker2_C.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_B_P1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_B_T1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_B_T2.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_B_T3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_B_W1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_C_P1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_C_P2.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_C_T1.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_C_T2.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker2_C_T3.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\sprite_ep4_canal_worker_P2_pick.jpg
+C:\15minhistorystyle\projects\American_Imperialism\ep4\flow\in\sprites\ep4_canal_worker2\_superseded\sprite_ep4_canal_worker2_B_T1_take1.jpg
+
+Note: B_T1, B_T2 are Flow 2K upscales; the rest are Flow 1K originals resized 2x locally (Flow 2K upscale failing). Log: ep4/flow/FLOW_LOG.md 'Dec 4, canal round 2'.
